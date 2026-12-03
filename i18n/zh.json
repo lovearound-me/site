@@ -142,7 +142,7 @@
     "ios_go": "通过 TestFlight 安装",
     "ios_req": "iOS 17 和 watchOS 10 或更高版本",
     "source": "应用是开源的：代码和所有版本都在 <a href=\"https://github.com/lovearound-me\">GitHub</a> 上。",
-    "support": "安装不成功？到 <a href=\"https://t.me/lovearound_help\">Telegram 群</a>里告诉我们，我们来帮忙。",
+    "support": "安装不成功？给我们的 <a href=\"https://t.me/LoveAroundHelpBot\">Telegram 机器人</a>留言，我们来帮忙。",
     "smartscreen": "Windows 提示“Windows 已保护你的电脑”",
     "smartscreen_text": "这是 Windows 对尚无发布者签名的新程序的提示。点击“更多信息”，然后点击“仍要运行”。安装程序只为你一个人安装应用，不需要管理员权限。心形图标会出现在时钟旁的托盘里；如果看不到，点击“^”箭头，把它拖到任务栏上。",
     "linux_help": "在 Linux 上安装",
@@ -179,7 +179,9 @@
     "q6": "需要多少钱？",
     "a6": "应用免费。Heart 的价格会在临近上市时公布。",
     "q7": "应用装不上怎么办？",
-    "a7": "在 Telegram 上给 <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> 留言：说明你用的是什么系统、哪里出了问题，附上截图会很有帮助。我们会在那里回复，别人的提问里也许已经有你要的答案。"
+    "a7": "在 Telegram 上给 <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> 留言：说明你用的是什么系统、哪里出了问题，附上截图会很有帮助。这不是群组：只有团队能看到你的消息，我们也会在那里回复。",
+    "q8": "可以提建议吗？",
+    "a8": "当然可以。在 Telegram 上给 <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> 留言：想法、愿望、哪里不方便或缺了什么。每条消息我们都会读，并在那里回复。"
   },
   "end": {
     "title": "让世界多一点关心。",

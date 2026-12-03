@@ -142,7 +142,7 @@
     "ios_go": "Instalar com o TestFlight",
     "ios_req": "iOS 17 e watchOS 10 ou posterior",
     "source": "Os apps são de código aberto: o código e todas as versões estão no <a href=\"https://github.com/lovearound-me\">GitHub</a>.",
-    "support": "Não conseguiu instalar? Escreva no <a href=\"https://t.me/lovearound_help\">grupo do Telegram</a> que a gente ajuda.",
+    "support": "Não conseguiu instalar? Escreva para o nosso <a href=\"https://t.me/LoveAroundHelpBot\">bot no Telegram</a> que a gente ajuda.",
     "smartscreen": "O Windows diz “O Windows protegeu o computador”",
     "smartscreen_text": "É assim que o Windows recebe programas novos que ainda não têm assinatura do fornecedor. Clique em “Mais informações” e depois em “Executar assim mesmo”. O instalador configura o app só para você, sem direitos de administrador. O coração aparece na bandeja, ao lado do relógio; se não o encontrar, clique na seta “^” e arraste-o para a barra de tarefas.",
     "linux_help": "Instalar no Linux",
@@ -179,7 +179,9 @@
     "q6": "Quanto custa?",
     "a6": "O app é gratuito. Vamos divulgar o preço do Heart perto do lançamento.",
     "q7": "E se o app não instalar?",
-    "a7": "Escreva para <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> no Telegram: diga qual é o seu sistema e o que deu errado; um print ajuda muito. Respondemos lá, e talvez a resposta já esteja nas perguntas de outras pessoas."
+    "a7": "Escreva para <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> no Telegram: diga qual é o seu sistema e o que deu errado; um print ajuda muito. Não é um grupo: só a equipe vê sua mensagem, e respondemos lá mesmo.",
+    "q8": "Posso sugerir uma ideia?",
+    "a8": "Claro. Escreva para <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> no Telegram: ideias, desejos, o que está incômodo ou o que falta. Lemos cada mensagem e respondemos lá mesmo."
   },
   "end": {
     "title": "Vamos trazer um pouco mais de carinho ao mundo.",

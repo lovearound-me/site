@@ -142,7 +142,7 @@
     "ios_go": "Pasang lewat TestFlight",
     "ios_req": "iOS 17 dan watchOS 10 atau lebih baru",
     "source": "Aplikasinya open source: kode dan semua versinya ada di <a href=\"https://github.com/lovearound-me\">GitHub</a>.",
-    "support": "Gagal memasang? Tulis di <a href=\"https://t.me/lovearound_help\">grup Telegram</a> kami, kami bantu.",
+    "support": "Gagal memasang? Tulis ke <a href=\"https://t.me/LoveAroundHelpBot\">bot Telegram</a> kami, kami bantu.",
     "smartscreen": "Windows menampilkan “Windows melindungi PC Anda”",
     "smartscreen_text": "Begitulah Windows menyambut program baru yang belum punya tanda tangan penerbit. Klik “Info selengkapnya”, lalu “Tetap jalankan”. Penginstal memasang aplikasi hanya untukmu, tanpa hak administrator. Hati akan muncul di baki di samping jam; jika tidak terlihat, klik panah “^” dan seret ke bilah tugas.",
     "linux_help": "Memasang di Linux",
@@ -179,7 +179,9 @@
     "q6": "Berapa biayanya?",
     "a6": "Aplikasinya gratis. Harga Heart akan kami umumkan menjelang peluncuran.",
     "q7": "Bagaimana kalau aplikasinya tidak mau terpasang?",
-    "a7": "Tulis ke <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> di Telegram: sebutkan sistem yang kamu pakai dan apa yang salah, tangkapan layar sangat membantu. Kami menjawab di sana, dan mungkin jawabannya sudah ada di pertanyaan orang lain."
+    "a7": "Tulis ke <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> di Telegram: sebutkan sistem yang kamu pakai dan apa yang salah, tangkapan layar sangat membantu. Ini bukan grup: hanya tim yang melihat pesanmu, dan kami menjawab di sana.",
+    "q8": "Boleh mengusulkan ide?",
+    "a8": "Tentu. Tulis ke <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> di Telegram: ide, keinginan, apa yang kurang nyaman atau apa yang kurang. Kami membaca setiap pesan dan membalas di sana."
   },
   "end": {
     "title": "Mari bawa sedikit lebih banyak perhatian ke dunia.",

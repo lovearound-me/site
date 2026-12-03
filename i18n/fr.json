@@ -142,7 +142,7 @@
     "ios_go": "Installer avec TestFlight",
     "ios_req": "iOS 17 et watchOS 10 ou plus récent",
     "source": "Les apps sont open source : le code et toutes les versions sont sur <a href=\"https://github.com/lovearound-me\">GitHub</a>.",
-    "support": "L’installation n’a pas marché ? Écris-nous dans le <a href=\"https://t.me/lovearound_help\">groupe Telegram</a>, on t’aide.",
+    "support": "L’installation n’a pas marché ? Écris à notre <a href=\"https://t.me/LoveAroundHelpBot\">bot Telegram</a>, on t’aide.",
     "smartscreen": "Windows affiche « Windows a protégé votre ordinateur »",
     "smartscreen_text": "C’est ainsi que Windows accueille les nouveaux programmes qui n’ont pas encore de signature d’éditeur. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». L’installateur installe l’app pour toi seul, sans droits d’administrateur. Le cœur apparaît dans la zone de notification, près de l’horloge ; si tu ne le vois pas, clique sur la flèche « ^ » et fais-le glisser dans la barre des tâches.",
     "linux_help": "Installer sous Linux",
@@ -179,7 +179,9 @@
     "q6": "Combien ça coûte ?",
     "a6": "L’app est gratuite. Nous annoncerons le prix de Heart à l’approche du lancement.",
     "q7": "Et si l’app ne s’installe pas ?",
-    "a7": "Écris à <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> sur Telegram : dis-nous quel système tu as et ce qui a coincé, une capture d’écran aide beaucoup. On répond là-bas, et la réponse est peut-être déjà dans les questions des autres."
+    "a7": "Écris à <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> sur Telegram : dis-nous quel système tu as et ce qui a coincé, une capture d’écran aide beaucoup. Ce n’est pas un groupe : seule l’équipe voit ton message, et on te répond au même endroit.",
+    "q8": "Je peux proposer une idée ?",
+    "a8": "Bien sûr. Écris à <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> sur Telegram : idées, envies, ce qui n’est pas pratique ou ce qui manque. On lit chaque message et on répond au même endroit."
   },
   "end": {
     "title": "Apportons un peu plus d’attention au monde.",

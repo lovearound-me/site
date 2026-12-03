@@ -142,7 +142,7 @@
     "ios_go": "Mit TestFlight installieren",
     "ios_req": "iOS 17 und watchOS 10 oder neuer",
     "source": "Die Apps sind Open Source: Code und alle Versionen liegen auf <a href=\"https://github.com/lovearound-me\">GitHub</a>.",
-    "support": "Die Installation hat nicht geklappt? Schreib uns in der <a href=\"https://t.me/lovearound_help\">Telegram-Gruppe</a>, wir helfen.",
+    "support": "Die Installation hat nicht geklappt? Schreib unserem <a href=\"https://t.me/LoveAroundHelpBot\">Telegram-Bot</a>, wir helfen.",
     "smartscreen": "Windows meldet „Der Computer wurde durch Windows geschützt“",
     "smartscreen_text": "So begrüßt Windows neue Programme, die noch keine Herausgebersignatur haben. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Das Installationsprogramm richtet die App nur für dich ein, ohne Administratorrechte. Das Herz erscheint im Infobereich neben der Uhr; wenn du es nicht siehst, klicke auf den Pfeil „^“ und zieh es in die Taskleiste.",
     "linux_help": "Installation unter Linux",
@@ -179,7 +179,9 @@
     "q6": "Was kostet das?",
     "a6": "Die App ist kostenlos. Den Preis von Heart verraten wir kurz vor dem Start.",
     "q7": "Was, wenn sich die App nicht installieren lässt?",
-    "a7": "Schreib an <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> auf Telegram: welches System du hast und was schiefging – ein Screenshot hilft sehr. Wir antworten dort, und vielleicht steht die Antwort schon bei den Fragen anderer."
+    "a7": "Schreib an <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> auf Telegram: welches System du hast und was schiefging – ein Screenshot hilft sehr. Das ist keine Gruppe: Nur das Team sieht deine Nachricht, und wir antworten direkt dort.",
+    "q8": "Kann ich eine Idee vorschlagen?",
+    "a8": "Na klar. Schreib an <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> auf Telegram: Ideen, Wünsche, was umständlich ist oder was fehlt. Wir lesen jede Nachricht und antworten direkt dort."
   },
   "end": {
     "title": "Lass uns ein bisschen mehr Fürsorge in die Welt bringen.",

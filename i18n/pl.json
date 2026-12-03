@@ -142,7 +142,7 @@
     "ios_go": "Zainstaluj przez TestFlight",
     "ios_req": "iOS 17 i watchOS 10 lub nowszy",
     "source": "Aplikacje są open source: kod i wszystkie wersje są na <a href=\"https://github.com/lovearound-me\">GitHub</a>.",
-    "support": "Nie udało się zainstalować? Napisz na <a href=\"https://t.me/lovearound_help\">grupie na Telegramie</a>, pomożemy.",
+    "support": "Nie udało się zainstalować? Napisz do naszego <a href=\"https://t.me/LoveAroundHelpBot\">bota na Telegramie</a>, pomożemy.",
     "smartscreen": "Windows pisze „System Windows ochronił ten komputer”",
     "smartscreen_text": "Tak Windows wita nowe programy, które nie mają jeszcze podpisu wydawcy. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”. Instalator konfiguruje aplikację tylko dla ciebie, bez uprawnień administratora. Serce pojawi się w zasobniku obok zegara; jeśli go nie widzisz, kliknij strzałkę „^” i przeciągnij je na pasek zadań.",
     "linux_help": "Instalacja na Linuksie",
@@ -179,7 +179,9 @@
     "q6": "Ile to kosztuje?",
     "a6": "Aplikacja jest bezpłatna. Cenę Heart podamy bliżej premiery.",
     "q7": "Co zrobić, jeśli aplikacja się nie instaluje?",
-    "a7": "Napisz na <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> na Telegramie: jaki masz system i co poszło nie tak, zrzut ekranu bardzo pomoże. Odpowiadamy tam, a odpowiedź może już być w pytaniach innych."
+    "a7": "Napisz do <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> na Telegramie: jaki masz system i co poszło nie tak, zrzut ekranu bardzo pomoże. To nie grupa: wiadomość widzi tylko zespół, a odpowiemy tam.",
+    "q8": "Mogę zaproponować pomysł?",
+    "a8": "Jasne. Napisz do <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a> na Telegramie: pomysły, życzenia, co jest niewygodne albo czego brakuje. Czytamy każdą wiadomość i odpowiadamy tam."
   },
   "end": {
     "title": "Wnieśmy do świata trochę więcej troski.",

@@ -142,7 +142,7 @@
     "ios_go": "TestFlight ile yükle",
     "ios_req": "iOS 17 ve watchOS 10 veya üstü",
     "source": "Uygulamalar açık kaynak: kod ve tüm sürümler <a href=\"https://github.com/lovearound-me\">GitHub</a> üzerinde.",
-    "support": "Kuramadın mı? <a href=\"https://t.me/lovearound_help\">Telegram grubumuza</a> yaz, yardım edelim.",
+    "support": "Kuramadın mı? <a href=\"https://t.me/LoveAroundHelpBot\">Telegram botumuza</a> yaz, yardım edelim.",
     "smartscreen": "Windows “Windows bilgisayarınızı korudu” diyor",
     "smartscreen_text": "Windows, henüz yayımcı imzası olmayan yeni programları böyle karşılar. “Ek bilgi”ye, ardından “Yine de çalıştır”a tıkla. Yükleyici uygulamayı yönetici izni olmadan yalnızca senin için kurar. Kalp, saatin yanındaki sistem tepsisinde görünür; göremiyorsan “^” okuna tıkla ve onu görev çubuğuna sürükle.",
     "linux_help": "Linux’a kurulum",
@@ -179,7 +179,9 @@
     "q6": "Ücreti ne kadar?",
     "a6": "Uygulama ücretsiz. Heart’ın fiyatını çıkışa yakın paylaşacağız.",
     "q7": "Uygulama kurulmazsa ne yapmalı?",
-    "a7": "Telegram’da <a href=\"https://t.me/lovearound_help\">@lovearound_help</a> grubuna yaz: hangi sistemi kullandığını ve neyin ters gittiğini anlat, ekran görüntüsü çok yardımcı olur. Orada yanıtlıyoruz; cevabın başkalarının sorularında zaten olabilir."
+    "a7": "Telegram’da <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a>’a yaz: hangi sistemi kullandığını ve neyin ters gittiğini anlat, ekran görüntüsü çok yardımcı olur. Bu bir grup değil: mesajını yalnızca ekip görür, cevabı da oradan veririz.",
+    "q8": "Bir fikir önerebilir miyim?",
+    "a8": "Elbette. Telegram’da <a href=\"https://t.me/LoveAroundHelpBot\">@LoveAroundHelpBot</a>’a yaz: fikirler, istekler, neyin rahatsız ettiği ya da neyin eksik olduğu. Her mesajı okuyor, cevabı oradan veriyoruz."
   },
   "end": {
     "title": "Dünyaya biraz daha ilgi katalım.",
