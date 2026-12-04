@@ -297,11 +297,14 @@ html:not(.mob) .way .dls > summary{display:none}
 .faq details p{padding:0 0 24px;font-size:17px;max-width:44em}
 
 /* end */
-.end{margin:104px 0;padding:72px 48px;border-radius:32px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px}
+/* The page ends dark, the footer too, as one block. */
+#w-end{background:var(--ink);color:#fff;overflow:hidden}
+.end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px;position:relative;z-index:1}
 .end .h2{color:#fff;max-width:14em;margin:0 auto}
 .end p{color:var(--dark-body);font-size:18px;margin:18px auto 0;max-width:30em}
-@media (max-width:520px){.end{padding:36px 24px;border-radius:24px}}
 footer{border-top:1px solid var(--line)}
+footer.dark{background:var(--ink);border-top-color:rgba(255,255,255,.08)}
+footer.dark .wrap,footer.dark a{color:var(--dark-body)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--muted)}
 footer .motto{font-weight:800;letter-spacing:.08em}
 footer a{color:var(--muted)}
@@ -336,7 +339,6 @@ p{text-wrap:pretty}
  .pf-win{display:none}
  .pf-status{font-size:15px;min-height:4.5em}
  .app{margin-top:64px}
- .end{margin:72px 0}
 }
 @media (max-width:520px){
  .pf-toggles{display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -362,3 +364,22 @@ p{text-wrap:pretty}
 .ibar-x{width:40px;height:40px;flex-shrink:0;border:0;border-radius:50%;background:none;color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ibar-x:hover{background:rgba(255,255,255,.6);color:var(--ink)}
 body.has-ibar footer{padding-bottom:96px}
+
+/* When the dark end comes into view, one signal arrives, as on the apps'
+   screens: the edge glow flashes three times in 2.6 s over the end and the
+   footer as one block, and hearts float up behind the text. Each half draws
+   its own edges (the end: top and sides, the footer: sides and bottom), so
+   there is no seam where they meet. The script in index.html sets --g and
+   html.end-lit. */
+#w-end,footer.dark{position:relative}
+#w-end::after,footer.dark::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;--e:rgb(var(--g,232,106,154))}
+#w-end::after{background:linear-gradient(to bottom,var(--e),transparent 90px),linear-gradient(to right,var(--e),transparent 90px),linear-gradient(to left,var(--e),transparent 90px)}
+footer.dark::after{background:linear-gradient(to top,var(--e),transparent 90px),linear-gradient(to right,var(--e),transparent 90px),linear-gradient(to left,var(--e),transparent 90px)}
+@keyframes edge-flash{0%{opacity:0}12%{opacity:.85}28%{opacity:.2}45%{opacity:.85}61%{opacity:.2}78%{opacity:.85}100%{opacity:0}}
+html.end-lit #w-end::after,html.end-lit footer.dark::after{animation:edge-flash 2.6s ease-in-out}
+.end-heart{position:absolute;bottom:-40px;z-index:0;pointer-events:none;opacity:0;line-height:1;
+  animation:end-rise var(--d) cubic-bezier(.22,.7,.3,1) var(--w) both}
+@keyframes end-rise{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(0)}
+  10%{opacity:1}35%{transform:translate(var(--s),calc(var(--r)*-.35)) scale(.8) rotate(var(--t))}
+  80%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--r)*-1)) scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){html.end-lit #w-end::after,html.end-lit footer.dark::after,.end-heart{animation:none;display:none}}

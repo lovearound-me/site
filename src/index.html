@@ -297,7 +297,7 @@
     </div>
   </section>
 
-  <!-- 06 · questions and the end -->
+  <!-- 06 · questions -->
   <section id="w-faq">
     <div class="wrap">
       <div class="split">
@@ -318,6 +318,8 @@
     </div>
   </section>
 
+  <!-- 07 · the end: dark down to the bottom, the footer too -->
+  <section id="w-end">
   <div class="wrap">
     <div class="end">
       <div>
@@ -328,6 +330,7 @@
       <a class="btn on-mob" href="{{@app}}">{{hero.open}}</a>
     </div>
   </div>
+  </section>
 
 </main>
 
@@ -339,7 +342,7 @@
   <button class="ibar-x" id="ibar-x" type="button" aria-label="{{invite.bar_close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 
-<footer>
+<footer class="dark">
   <div class="wrap">
     <span class="motto">{{footer.motto}}</span>
     <span><a href="https://github.com/lovearound-me">GitHub</a> · <a href="https://t.me/LoveAroundHelpBot">Telegram</a> · <a href="/privacy">Privacy</a> · © 2026 lovearound</span>
@@ -497,6 +500,36 @@
 </script>
 <script>
 {{>platform.js}}
+</script>
+<script>
+  // The dark end: each time it comes into view, one signal arrives, in the
+  // next of the apps' colours: the edge glow flashes and a dozen hearts float
+  // up (_landing.css, "When the dark end comes into view"). Never on a loop.
+  (function () {
+    var end = document.getElementById('w-end'), h = document.documentElement;
+    if (!end || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['232,106,154', '240,122,98', '78,155,216', '155,131,221', '229,169,59', '63,179,168'], i = 0;
+    var hearts = ['💗', '💖', '💞', '✨', '💕'];
+    function r(a, b) { return a + Math.random() * (b - a); }
+    new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      h.style.setProperty('--g', colors[i++ % colors.length]);
+      h.classList.remove('end-lit'); void end.offsetWidth; h.classList.add('end-lit');
+      end.querySelectorAll('.end-heart').forEach(function (e) { e.remove(); });
+      var height = end.offsetHeight;
+      for (var k = 0; k < 12; k++) {
+        var e = document.createElement('span');
+        e.className = 'end-heart';
+        e.setAttribute('aria-hidden', 'true');
+        e.textContent = hearts[k % hearts.length];
+        e.style.cssText = 'left:' + r(4, 92) + '%;font-size:' + r(20, 36) + 'px;--d:' + r(3, 4.6) + 's;--w:' + r(0, 1.3) +
+          's;--r:' + r(.45, .9) * height + 'px;--x:' + r(-60, 60) + 'px;--s:' + r(14, 30) * (Math.random() < .5 ? 1 : -1) +
+          'px;--t:' + r(-16, 16) + 'deg';
+        end.appendChild(e);
+        setTimeout(e.remove.bind(e), 6500);
+      }
+    }, { threshold: .5 }).observe(end);
+  })();
 </script>
 </body>
 </html>
