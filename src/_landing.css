@@ -366,7 +366,7 @@ p{text-wrap:pretty}
 body.has-ibar footer{padding-bottom:96px}
 
 /* When the dark end comes into view, one signal arrives, as on the apps'
-   screens: the edge glow flashes three times in 2.6 s over the end and the
+   screens: the edge glow flashes three times in 4.2 s over the end and the
    footer as one block, and hearts float up behind the text. Each half draws
    its own edges (the end: top and sides, the footer: sides and bottom), so
    there is no seam where they meet. The script in index.html sets --g and
@@ -375,8 +375,8 @@ body.has-ibar footer{padding-bottom:96px}
 #w-end::after,footer.dark::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;--e:rgb(var(--g,232,106,154))}
 #w-end::after{background:linear-gradient(to bottom,var(--e),transparent 90px),linear-gradient(to right,var(--e),transparent 90px),linear-gradient(to left,var(--e),transparent 90px)}
 footer.dark::after{background:linear-gradient(to top,var(--e),transparent 90px),linear-gradient(to right,var(--e),transparent 90px),linear-gradient(to left,var(--e),transparent 90px)}
-@keyframes edge-flash{0%{opacity:0}12%{opacity:.85}28%{opacity:.2}45%{opacity:.85}61%{opacity:.2}78%{opacity:.85}100%{opacity:0}}
-html.end-lit #w-end::after,html.end-lit footer.dark::after{animation:edge-flash 2.6s ease-in-out}
+@keyframes edge-flash{0%{opacity:0}14%{opacity:.75}30%{opacity:.3}47%{opacity:.75}63%{opacity:.3}80%{opacity:.75}100%{opacity:0}}
+html.end-lit #w-end::after,html.end-lit footer.dark::after{animation:edge-flash 4.2s ease-in-out}
 .end-heart{position:absolute;bottom:-40px;z-index:0;pointer-events:none;opacity:0;line-height:1;
   animation:end-rise var(--d) cubic-bezier(.22,.7,.3,1) var(--w) both}
 @keyframes end-rise{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(0)}
