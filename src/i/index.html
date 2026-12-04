@@ -62,7 +62,9 @@
 .tile .btn{width:100%;padding:13px 18px;font-size:15px}
 .tile:not(.mine) .btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tile:not(.mine) .btn:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.tile .btn .tf{flex-shrink:0;border-radius:5px}
+.store{display:flex;justify-content:center}
+.store[hidden]{display:none}
+.store img{height:52px;width:auto;display:block}
 .tile .st{display:flex;flex-direction:column}
 .tile .st .s{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding-bottom:18px;transition:opacity .2s}
 .tile .st .s:last-of-type{padding-bottom:4px}
@@ -134,7 +136,7 @@
         <div class="qr" id="qr" hidden></div>
         <small id="qr-text" hidden>{{invite.qr}}</small>
         <div class="grow"></div>
-        <a class="btn" id="ios-go" href="https://testflight.apple.com/join/WpbcxCJ7" hidden><svg class="tf" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BC0FF"/><stop offset="1" stop-color="#1673E6"/></linearGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#tfg)"/><g fill="#fff"><ellipse cx="12" cy="7.2" rx="1.9" ry="4.6"/><ellipse cx="12" cy="7.2" rx="1.9" ry="4.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.2" rx="1.9" ry="4.6" transform="rotate(240 12 12)"/></g><circle cx="12" cy="12" r="2.3" fill="#1A86EE" stroke="#fff" stroke-width="1.2"/></svg>{{invite.ios_go}}</a>
+        <a class="store" id="ios-go" href="https://apps.apple.com/app/id6836707264" hidden><img src="/img/app-store/{{@lang}}.svg" alt="{{invite.ios_go}}"></a>
         <div class="st" id="and-steps" hidden>
           <div class="s"><span class="k">1</span><div><b>{{invite.android_s1}}</b><p>{{invite.android_s1_hint}}</p></div><a class="btn" id="and-join" href="https://groups.google.com/g/lovearound-testers">{{invite.android_join}}</a></div>
           <div class="s"><span class="k">2</span><div><b>{{invite.android_s2}}</b><p>{{invite.android_s2_hint}}</p></div><a class="btn" id="and-go" href="https://play.google.com/apps/testing/me.lovearound.android">{{invite.android_go}}</a></div>
@@ -242,7 +244,7 @@
     s[0].querySelector('a').addEventListener('click', function () { try { localStorage.setItem('playGroup', '1'); } catch (e) {} done(); });
   }
 
-  // Phone and watch: on an iPhone, TestFlight; on Android, the two steps of
+  // Phone and watch: on an iPhone, the App Store; on Android, the two steps of
   // Google Play's closed test, which copy the link on the way: the app offers
   // to add it on its first launch. Either can open the app if it's there.
   // On a computer, a QR to open this link on the phone.

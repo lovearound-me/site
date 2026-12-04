@@ -217,12 +217,12 @@ section{padding:104px 0;scroll-margin-top:64px}
 @media (min-width:900px){.ways{grid-template-columns:repeat(2,1fr)}}
 .way{border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:28px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:88px}
 .way.mine{box-shadow:0 0 0 2px var(--accent);order:-1}
-.way .btn .tf{flex-shrink:0;border-radius:5px}
 .ways-head .combo{align-self:flex-start;max-width:640px;font-size:15px;line-height:1.5;color:var(--ink);background:var(--pink);padding:12px 18px;border-radius:16px}
 .way .head-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
 .way .ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--pink);color:var(--accent);flex-shrink:0}
 .way h3{font-size:21px;font-weight:800;letter-spacing:-.01em}
 .way .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4E7A5B;background:var(--sage);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.way .tag:empty{display:none}
 .way p{font-size:15px;line-height:1.55;color:var(--body)}
 .way .grow{flex:1}
 .way .tabnote{font-size:13px;line-height:1.45;color:#9A6B2F}
@@ -233,6 +233,10 @@ section{padding:104px 0;scroll-margin-top:64px}
 .way .more a{font-weight:700;text-decoration:none}
 .way .o{display:flex;flex-direction:column;gap:6px}
 .way .o small{font-size:13px;color:var(--muted);text-align:center}
+/* Apple's own App Store badge, as it comes: black, its own height. */
+.store{display:flex;justify-content:center;padding:4px 0}
+.store img{height:52px;width:auto;display:block}
+.way .o .beta-l a{color:inherit}
 .way .alts a+a::before{content:' · ';color:var(--muted);font-weight:400}
 .way .dls .o+.o{margin-top:14px}
 .way .dls > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:15px;color:var(--ink)}
