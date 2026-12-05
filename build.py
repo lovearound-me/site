@@ -44,13 +44,13 @@ SRC, I18N, OUT = SITE / "src", SITE / "i18n", SITE / "public"
 ORIGIN = "https://lovearound.me"
 APP = "https://app.lovearound.me"  # the web app; phones and tablets get it instead of the downloads
 
-LANGS = ["es", "en", "pt", "de", "fr", "it", "pl", "tr", "uk", "ru", "id", "ko", "zh"]  # the first one is the default
+LANGS = ["es", "en", "pt", "de", "fr", "it", "pl", "tr", "uk", "be", "ru", "id", "ko", "zh"]  # the first one is the default
 NAMES = {"es": "Español", "en": "English", "pt": "Português", "de": "Deutsch", "fr": "Français",
-         "it": "Italiano", "pl": "Polski", "tr": "Türkçe", "uk": "Українська", "ru": "Русский",
-         "id": "Bahasa Indonesia", "ko": "한국어", "zh": "中文"}
+         "it": "Italiano", "pl": "Polski", "tr": "Türkçe", "uk": "Українська", "be": "Беларуская",
+         "ru": "Русский", "id": "Bahasa Indonesia", "ko": "한국어", "zh": "中文"}
 LOCALES = {"es": "es_ES", "en": "en_US", "pt": "pt_BR", "de": "de_DE", "fr": "fr_FR", "it": "it_IT",
-           "pl": "pl_PL", "tr": "tr_TR", "uk": "uk_UA", "ru": "ru_RU", "id": "id_ID", "ko": "ko_KR",
-           "zh": "zh_CN"}
+           "pl": "pl_PL", "tr": "tr_TR", "uk": "uk_UA", "be": "be_BY", "ru": "ru_RU", "id": "id_ID",
+           "ko": "ko_KR", "zh": "zh_CN"}
 
 # Sections that belong to the client-side pages, and the page each one is for.
 CLIENT_PAGES = {"signin": "signin/index.html"}
@@ -122,9 +122,10 @@ NBSP, WJ = "\u00a0", "\u2060"
 SHORT_WORDS = {
     "ru": "а в во и к ко о об от до за из на не ни но по со с у".split(),
     "uk": "а в во і й к о об от до за із з зі на не ні але по у та".split(),
+    "be": "а і й у ў ва з са за да на не ні па пра ад аб без але ці".split(),
     "pl": "a i o u w z we ze na do od po za że ku to nie dla".split(),
 }
-HYPHEN_LANGS = {"ru", "uk"}
+HYPHEN_LANGS = {"ru", "uk", "be"}
 
 
 def typo_rules(lang):

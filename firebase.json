@@ -46,6 +46,10 @@
           "destination": "/uk/i/index.html"
         },
         {
+          "source": "/be/i/**",
+          "destination": "/be/i/index.html"
+        },
+        {
           "source": "/ru/i/**",
           "destination": "/ru/i/index.html"
         },
