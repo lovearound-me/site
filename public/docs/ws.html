@@ -58,6 +58,9 @@
             </li>
             <li class="grp"><a href="#client">From the client</a>
               <ul>
+                <li><a href="#client-state"><code>state</code> <small>device</small></a></li>
+                <li><a href="#client-signal"><code>signal</code> <small>device</small></a></li>
+                <li><a href="#client-answer"><code>ok</code>, <code>error</code></a></li>
                 <li><a href="#pong"><code>pong</code> <small>frame</small></a></li>
                 <li><a href="#client-ping"><code>ping</code> <small>frame</small></a></li>
                 <li><a href="#client-other">Anything else</a></li>
@@ -175,7 +178,23 @@ Authorization: Bearer dev_…</code></pre>
     <div class="note"><p><b>Skip what you don’t know.</b> If you don’t recognise the <code>type</code>, <code>event.type</code>, <code>event.v</code> or <code>what</code>, do nothing. The server will add new messages, and older devices should quietly ignore them.</p></div>
 
     <h2 id="client">From the client</h2>
-    <p>The stream is one-way: there are no messages for the client to send. Send signals with <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>: sending has one path, and every check and limit lives in one place.</p>
+    <p>An app’s stream is one-way: it sends signals with <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>. A device, connected with its own token, may also send two messages on the stream it holds open, each doing exactly what its REST call does, with the same checks, limits and error codes. A small board like an ESP8266 has no room for a second TLS connection next to the stream; this way it never has to drop the stream to send.</p>
+    <p>Each message may carry an <code>id</code>, a string up to 32 characters or a number, and the server answers each one exactly once, with that <code>id</code>. Messages are answered in the order they came.</p>
+
+    <h3 id="client-state"><code>state</code> <small>device</small></h3>
+    <pre><code>{ "type": "state", "rev": "r3f9a0c1d2e", "battery": 80, "id": "7" }</code></pre>
+    <p>The same as <a href="/docs/devices#post-state"><code>POST /v1/devices/self/state</code></a>: the <code>rev</code> of the <a href="#settings"><code>settings</code></a> just applied, the battery, or both. A <code>rev</code> that isn’t the device’s settings now gets <code>stale_rev</code>: newer settings are already on their way.</p>
+
+    <h3 id="client-signal"><code>signal</code> <small>device</small></h3>
+    <pre><code>{ "type": "signal", "to": { "contact": "DXEjjB91rJYQvgaGGdsx" }, "id": 8 }
+{ "type": "signal", "to": { "anyone": true } }</code></pre>
+    <p>The same as <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>, for a device that may send; one that only receives gets <code>forbidden</code>. A button’s target from the <code>settings</code> goes into <code>to</code> as it is.</p>
+
+    <h3 id="client-answer"><code>ok</code>, <code>error</code> <small>the server’s answer</small></h3>
+    <pre><code>{ "type": "ok", "id": "7" }
+{ "type": "error", "id": 8, "code": "too_many", "error": "…" }</code></pre>
+    <p><code>code</code> is the one the REST call would give (see the <a href="/docs/devices#errors">error codes</a>), with <code>part</code> and <code>setting</code> when it has them; <code>error</code> is for people and may change. Besides those: <code>bad_json</code> not a JSON object, <code>bad_body</code> fields of the wrong shape, <code>bad_request</code> an unknown <code>type</code> or a bad <code>id</code>, <code>too_large</code> a message over 1 KB. A bad message is answered and the stream stays open.</p>
+    <p>An <code>ok</code> to a signal means only “accepted”, like the POST’s <code>202</code>: never whether anyone was online. If the stream drops before the answer comes, sending again is safe: to a contact it is one more heart, to anyone it is refused for the rest of the hour.</p>
 
     <h3 id="pong"><code>pong</code> <small>frame</small></h3>
     <p>The answer to the server’s <code>ping</code>. Your library sends it for you.</p>
@@ -184,7 +203,7 @@ Authorization: Bearer dev_…</code></pre>
     <p>Send your own every 30 seconds, and the server answers with <code>pong</code>. No <code>pong</code> within a few seconds means the connection is dead, even if the socket doesn’t know it yet: close it and reconnect.</p>
 
     <h3 id="client-other">Anything else</h3>
-    <p>Text and binary messages are ignored. A <code>close</code> frame closes the stream.</p>
+    <p>On an app’s stream, every text and binary message is ignored; on a device’s, binary messages are. A <code>close</code> frame closes the stream.</p>
 
     <h2 id="alive">Keeping the connection alive</h2>
     <ul>

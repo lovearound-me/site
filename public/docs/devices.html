@@ -259,7 +259,7 @@
     <p>The owner tapped <b>Try it</b> on the card: show one heart, exactly as the device is set now. It is not a signal: it only ever goes from the owner to their own device, at most once a second. It reaches a device that is online right now, or nobody. The app gets <code>409</code> <code>offline</code> when the device has no open stream, <code>no_about</code> before it sent an <code>about</code>, <code>phone_link</code> for a <a href="#ble">Bluetooth-only toy</a> (the phone shows it itself), and <code>429</code> <code>too_many</code> more often than once a second.</p>
 
     <h2 id="wifi">Over Wi‑Fi</h2>
-    <p>With its device token, a Wi‑Fi device uses these routes on <code>https://api.lovearound.me</code>, besides <a href="/docs/rest#post-events"><code>POST /v1/events</code></a> for sending.</p>
+    <p>With its device token, a Wi‑Fi device uses these routes on <code>https://api.lovearound.me</code>, besides <a href="/docs/rest#post-events"><code>POST /v1/events</code></a> for sending. With its stream open, it can send <code>state</code> and signals <a href="/docs/ws#client">on the stream</a> instead, without a second TLS connection.</p>
 
     <div class="ep" id="get-self"><span class="m get">GET</span><code>/v1/devices/self</code><span class="who dev">device</span></div>
     <p>The device as its card shows it, plus <code>tz</code>, <code>utc_offset</code> and <code>now</code>, and once it has sent an <code>about</code>, <code>rev</code> and <code>values</code>: the fields of the <a href="#settings-msg"><code>settings</code></a>. For a device that can’t keep a stream open. An app’s sign-in gets <code>403</code>.</p>
@@ -269,7 +269,7 @@
 
     <div class="ep" id="post-state"><span class="m post">POST</span><code>/v1/devices/self/state</code><span class="who dev">device</span></div>
     <pre><code>{ "rev": "r3f9a0c1d2e", "battery": 80 }</code></pre>
-    <p>Either field or both; the response is <code>204</code>. Send <code>rev</code> exactly as the <code>settings</code> gave it, after applying them, and <code>battery</code> (0–100) when it has changed noticeably, on its own too. The owner’s apps then get <code>{"type":"sync","what":"devices"}</code>. Errors: <code>400</code> <code>bad_value</code> for a malformed <code>rev</code> or <code>battery</code>, <code>400</code> <code>bad_request</code> for an empty body. Never send state because a heart was shown: see <a href="#privacy">privacy</a>.</p>
+    <p>Either field or both; the response is <code>204</code>. Send <code>rev</code> exactly as the <code>settings</code> gave it, after applying them, and <code>battery</code> (0–100) when it has changed noticeably, on its own too. The owner’s apps then get <code>{"type":"sync","what":"devices"}</code>. Errors: <code>400</code> <code>bad_value</code> for a malformed <code>rev</code> or <code>battery</code>, <code>400</code> <code>bad_request</code> for an empty body, <code>409</code> <code>stale_rev</code> for a <code>rev</code> that isn’t the device’s settings now (the owner changed them meanwhile): nothing is stored, <code>battery</code> included, and the newer <code>settings</code> are already on their way. With the stream open, send it there: <a href="/docs/ws#client-state"><code>{"type":"state", …}</code></a>. Never send state because a heart was shown: see <a href="#privacy">privacy</a>.</p>
 
     <div class="ep" id="patch-self"><span class="m patch">PATCH</span><code>/v1/devices/self</code><span class="who dev">device</span></div>
     <p>A change like <a href="/docs/rest#patch-device"><code>PATCH /v1/devices/{id}</code></a>, within what the device asked for when it was set up; it may also set its own <code>tz</code> (an IANA name, else <code>400</code> <code>bad_tz</code>; <code>null</code> for none). <code>book</code> is refused with <code>403</code> <code>not_allowed</code>: a device can’t widen whom it sees.</p>
@@ -451,6 +451,7 @@
         <tr><td><code>server_link</code></td><td><code>409</code></td><td>The phone’s routes for a Bluetooth-only toy, used on another device</td></tr>
         <tr><td><code>no_about</code></td><td><code>409</code></td><td>Settings or <b>Try it</b> before the device sent an <code>about</code></td></tr>
         <tr><td><code>offline</code></td><td><code>409</code></td><td><b>Try it</b> with no open stream of the device</td></tr>
+        <tr><td><code>stale_rev</code></td><td><code>409</code></td><td>A <code>state</code> with a <code>rev</code> that isn’t the device’s settings now</td></tr>
         <tr><td><code>not_allowed</code></td><td><code>403</code></td><td>A device changing its own <code>book</code></td></tr>
         <tr><td><code>too_many</code></td><td><code>429</code></td><td>Settings more than 10 a minute, <b>Try it</b> more than once a second, per device</td></tr>
       </tbody>

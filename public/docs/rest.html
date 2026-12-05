@@ -184,6 +184,7 @@
     <p><code>202</code> means “accepted”. The response doesn’t say whether the recipient was online or how many devices they have. A signal to a contact added with a wrong Love ID, or with one that has stopped working, is accepted too and goes nowhere. “Anyone” also returns <code>202</code>, even when nobody is online.</p>
     <p>Besides the recipient’s open streams, a signal to a contact also shows up in their chat with the Telegram bot, if they have one. A signal to anyone goes to one person: among open streams with <code>anyone=true</code> and Telegram chats that take such signals. One person gets at most one of those an hour.</p>
     <p>Errors: <code>400</code> a wrong <code>type</code> or <code>to</code>, <code>403</code> the device may not send, <code>404</code> no such contact, <code>429</code> “anyone” was already used this hour (every attempt counts).</p>
+    <p>A device with its stream open can send the same thing <a href="/docs/ws#client-signal">on the stream</a>, without a second connection.</p>
 
     <h2 id="contacts">Contacts</h2>
     <p>The contact object:</p>
