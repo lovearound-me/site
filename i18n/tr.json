@@ -280,6 +280,18 @@
     "need_password": "Şifreni gir",
     "too_many": "Çok fazla deneme, birazdan tekrar dene",
     "disabled": "Bu hesap devre dışı",
-    "offline": "Bağlantı yok, internetini kontrol et"
+    "offline": "Bağlantı yok, internetini kontrol et",
+    "verify_title": "E-postana bak",
+    "verify_text": "{email} adresine bir e-posta gönderdik. Adresin senin olduğunu onaylamak için içindeki bağlantıyı aç.",
+    "verify_needed": "Sadece e-postanı onaylamak kaldı: {email} adresine gelen e-postadaki bağlantıyı aç.",
+    "verify_done": "Onayladım",
+    "verify_checking": "Kontrol ediliyor…",
+    "verify_not_yet": "Henüz onay görünmüyor. E-postadaki bağlantıyı aç ve tekrar dene.",
+    "verify_resend": "Tekrar gönder",
+    "verify_resend_in": "{time} sonra tekrar gönder",
+    "verify_resent": "Tekrar gönderildi",
+    "verify_spam": "E-posta gelmedi mi? Spam klasörüne de bak.",
+    "verify_out": "Yanlış e-posta mı? Çıkış yap",
+    "verify_later": "Sonra"
   }
 }

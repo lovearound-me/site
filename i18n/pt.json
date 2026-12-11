@@ -280,6 +280,18 @@
     "need_password": "Digite sua senha",
     "too_many": "Tentativas demais, tente de novo daqui a pouco",
     "disabled": "Esta conta está desativada",
-    "offline": "Sem conexão, confira sua internet"
+    "offline": "Sem conexão, confira sua internet",
+    "verify_title": "Confira seu e-mail",
+    "verify_text": "Enviamos um e-mail para {email}. Abra o link dele para confirmar que o endereço é seu.",
+    "verify_needed": "Só falta confirmar seu e-mail: abra o link da mensagem que chegou em {email}.",
+    "verify_done": "Já confirmei",
+    "verify_checking": "Verificando…",
+    "verify_not_yet": "Ainda não vemos a confirmação. Abra o link do e-mail e tente de novo.",
+    "verify_resend": "Enviar de novo",
+    "verify_resend_in": "Enviar de novo em {time}",
+    "verify_resent": "Enviado de novo",
+    "verify_spam": "Não chegou? Dê uma olhada no spam.",
+    "verify_out": "E-mail errado? Sair",
+    "verify_later": "Mais tarde"
   }
 }

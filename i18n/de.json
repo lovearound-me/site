@@ -280,6 +280,18 @@
     "need_password": "Gib dein Passwort ein",
     "too_many": "Zu viele Versuche, versuch es gleich noch einmal",
     "disabled": "Dieses Konto ist deaktiviert",
-    "offline": "Keine Verbindung, prüf dein Internet"
+    "offline": "Keine Verbindung, prüf dein Internet",
+    "verify_title": "Schau in dein Postfach",
+    "verify_text": "Wir haben dir eine E-Mail an {email} geschickt. Öffne den Link darin, um zu bestätigen, dass die Adresse dir gehört.",
+    "verify_needed": "Nur noch die Adresse bestätigen: Öffne den Link in der E-Mail an {email}.",
+    "verify_done": "Ich habe bestätigt",
+    "verify_checking": "Wird geprüft…",
+    "verify_not_yet": "Noch nicht bestätigt. Öffne den Link in der E-Mail und versuch es noch einmal.",
+    "verify_resend": "Noch einmal senden",
+    "verify_resend_in": "Noch einmal senden in {time}",
+    "verify_resent": "Noch einmal gesendet",
+    "verify_spam": "Keine E-Mail? Schau auch im Spam-Ordner nach.",
+    "verify_out": "Falsche Adresse? Abmelden",
+    "verify_later": "Später"
   }
 }
