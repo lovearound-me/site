@@ -158,7 +158,7 @@
     "android_s1_hint": "그룹 페이지 위쪽에서 ‘그룹 가입’을 누르세요. 가입하지 않으면 Google Play에서 앱을 사용할 수 없다고 나와요.",
     "android_join": "그룹 열기",
     "android_s2": "그다음 테스터 되기",
-    "android_s2_hint": "몇 분 뒤 같은 Google 계정으로 테스터가 된 다음 Google Play에서 앱을 받으세요.",
+    "android_s2_hint": "같은 Google 계정으로 테스터가 된 다음 Google Play에서 앱을 받으세요. Google Play가 새 그룹 회원을 알아보기까지 시간이 걸리며, 길게는 30분 정도 걸리기도 합니다. 앱을 사용할 수 없다고 나오면 조금 기다렸다가 링크를 다시 여세요.",
     "android_go": "Google Play 열기",
     "android_req": "Android 8 및 Wear OS 3 이상",
     "web_short": "브라우저에서 보내고 설정을 바꿔요. 신호는 탭이 열려 있을 때만 와요.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "그룹 페이지 위쪽에서 ‘그룹 가입’을 누르세요. 가입하지 않으면 Google Play에서 앱을 사용할 수 없다고 나와요.",
     "android_join": "그룹 열기",
     "android_s2": "그다음 테스터 되기",
-    "android_s2_hint": "몇 분 뒤 같은 Google 계정으로 테스터가 된 다음 Google Play에서 앱을 받으세요.",
+    "android_s2_hint": "같은 Google 계정으로 테스터가 된 다음 Google Play에서 앱을 받으세요. Google Play가 새 그룹 회원을 알아보기까지 시간이 걸리며, 길게는 30분 정도 걸리기도 합니다. 앱을 사용할 수 없다고 나오면 조금 기다렸다가 링크를 다시 여세요.",
     "android_go": "Google Play 열기"
   },
   "signin": {

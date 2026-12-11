@@ -158,7 +158,7 @@
     "android_s1_hint": "Tippe oben auf der Gruppenseite auf „Gruppe beitreten“. Sonst sagt Google Play, die App sei nicht verfügbar.",
     "android_join": "Gruppe öffnen",
     "android_s2": "Dann werde Tester",
-    "android_s2_hint": "Ein paar Minuten später, mit demselben Google-Konto: Werde Tester und lade die App dann aus Google Play.",
+    "android_s2_hint": "Mit demselben Google-Konto: Werde Tester und lade die App dann aus Google Play. Google Play sieht neue Gruppenmitglieder nicht sofort – manchmal dauert es bis zu einer halben Stunde. Meldet es, die App sei nicht verfügbar, warte etwas und öffne den Link erneut.",
     "android_go": "Google Play öffnen",
     "android_req": "Android 8 und Wear OS 3 oder neuer",
     "web_short": "Senden und Einstellungen im Browser. Signale kommen nur, solange der Tab offen ist.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "Tippe oben auf der Gruppenseite auf „Gruppe beitreten“. Sonst sagt Google Play, die App sei nicht verfügbar.",
     "android_join": "Gruppe öffnen",
     "android_s2": "Dann werde Tester",
-    "android_s2_hint": "Ein paar Minuten später, mit demselben Google-Konto: Werde Tester und lade die App dann aus Google Play.",
+    "android_s2_hint": "Mit demselben Google-Konto: Werde Tester und lade die App dann aus Google Play. Google Play sieht neue Gruppenmitglieder nicht sofort – manchmal dauert es bis zu einer halben Stunde. Meldet es, die App sei nicht verfügbar, warte etwas und öffne den Link erneut.",
     "android_go": "Google Play öffnen"
   },
   "signin": {

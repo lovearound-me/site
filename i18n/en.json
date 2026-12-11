@@ -158,7 +158,7 @@
     "android_s1_hint": "At the top of the group page, tap “Join group”. Without it, Google Play says the app isn't available.",
     "android_join": "Open the group",
     "android_s2": "Then become a tester",
-    "android_s2_hint": "A couple of minutes later, with the same Google account: become a tester, then get the app from Google Play.",
+    "android_s2_hint": "With the same Google account: become a tester, then get the app from Google Play. Google Play doesn’t see a new group member right away — sometimes it takes up to half an hour. If it says the app isn’t available, wait a bit and open the link again.",
     "android_go": "Open Google Play",
     "android_req": "Android 8 and Wear OS 3 or newer",
     "web_short": "Send and change settings in the browser. Signals arrive only while the tab is open.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "At the top of the group page, tap “Join group”. Without it, Google Play says the app isn't available.",
     "android_join": "Open the group",
     "android_s2": "Then become a tester",
-    "android_s2_hint": "A couple of minutes later, with the same Google account: become a tester, then get the app from Google Play.",
+    "android_s2_hint": "With the same Google account: become a tester, then get the app from Google Play. Google Play doesn’t see a new group member right away — sometimes it takes up to half an hour. If it says the app isn’t available, wait a bit and open the link again.",
     "android_go": "Open Google Play"
   },
   "signin": {

@@ -158,7 +158,7 @@
     "android_s1_hint": "Di bagian atas halaman grup, ketuk “Gabung ke grup”. Tanpa itu, Google Play akan bilang aplikasinya tidak tersedia.",
     "android_join": "Buka grup",
     "android_s2": "Lalu jadi penguji",
-    "android_s2_hint": "Beberapa menit kemudian, dengan akun Google yang sama: jadi penguji, lalu unduh aplikasinya dari Google Play.",
+    "android_s2_hint": "Dengan akun Google yang sama: jadi penguji, lalu unduh aplikasinya dari Google Play. Google Play tidak langsung mengenali anggota grup baru — kadang butuh sampai setengah jam. Jika muncul tulisan aplikasi tidak tersedia, tunggu sebentar dan buka tautannya lagi.",
     "android_go": "Buka Google Play",
     "android_req": "Android 8 dan Wear OS 3 atau lebih baru",
     "web_short": "Kirim dan ubah pengaturan di browser. Sinyal hanya masuk selama tab terbuka.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "Di bagian atas halaman grup, ketuk “Gabung ke grup”. Tanpa itu, Google Play akan bilang aplikasinya tidak tersedia.",
     "android_join": "Buka grup",
     "android_s2": "Lalu jadi penguji",
-    "android_s2_hint": "Beberapa menit kemudian, dengan akun Google yang sama: jadi penguji, lalu unduh aplikasinya dari Google Play.",
+    "android_s2_hint": "Dengan akun Google yang sama: jadi penguji, lalu unduh aplikasinya dari Google Play. Google Play tidak langsung mengenali anggota grup baru — kadang butuh sampai setengah jam. Jika muncul tulisan aplikasi tidak tersedia, tunggu sebentar dan buka tautannya lagi.",
     "android_go": "Buka Google Play"
   },
   "signin": {

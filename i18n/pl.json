@@ -158,7 +158,7 @@
     "android_s1_hint": "Na górze strony grupy stuknij „Dołącz do grupy”. Bez tego Google Play powie, że aplikacja jest niedostępna.",
     "android_join": "Otwórz grupę",
     "android_s2": "Potem zostań testerem",
-    "android_s2_hint": "Kilka minut później, na tym samym koncie Google: zostań testerem, a potem pobierz aplikację z Google Play.",
+    "android_s2_hint": "Na tym samym koncie Google: zostań testerem, a potem pobierz aplikację z Google Play. Google Play nie widzi nowego członka grupy od razu — czasem trwa to do pół godziny. Jeśli pisze, że aplikacja jest niedostępna, poczekaj chwilę i otwórz link ponownie.",
     "android_go": "Otwórz Google Play",
     "android_req": "Android 8 i Wear OS 3 lub nowszy",
     "web_short": "Wysyłanie i ustawienia w przeglądarce. Sygnały przychodzą tylko, gdy karta jest otwarta.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "Na górze strony grupy stuknij „Dołącz do grupy”. Bez tego Google Play powie, że aplikacja jest niedostępna.",
     "android_join": "Otwórz grupę",
     "android_s2": "Potem zostań testerem",
-    "android_s2_hint": "Kilka minut później, na tym samym koncie Google: zostań testerem, a potem pobierz aplikację z Google Play.",
+    "android_s2_hint": "Na tym samym koncie Google: zostań testerem, a potem pobierz aplikację z Google Play. Google Play nie widzi nowego członka grupy od razu — czasem trwa to do pół godziny. Jeśli pisze, że aplikacja jest niedostępna, poczekaj chwilę i otwórz link ponownie.",
     "android_go": "Otwórz Google Play"
   },
   "signin": {

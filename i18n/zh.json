@@ -158,7 +158,7 @@
     "android_s1_hint": "在群组页面顶部点“加入群组”。不加入的话，Google Play 会提示应用不可用。",
     "android_join": "打开群组",
     "android_s2": "然后成为测试者",
-    "android_s2_hint": "几分钟后，用同一个 Google 账号：成为测试者，然后从 Google Play 下载应用。",
+    "android_s2_hint": "用同一个 Google 账号：成为测试者，然后从 Google Play 下载应用。Google Play 不会立刻识别新加入群组的成员，有时要等半小时左右。如果提示应用不可用，请稍等片刻再重新打开链接。",
     "android_go": "打开 Google Play",
     "android_req": "Android 8 和 Wear OS 3 或更高版本",
     "web_short": "在浏览器中发送和更改设置。只有标签页打开时才能收到信号。",
@@ -236,7 +236,7 @@
     "android_s1_hint": "在群组页面顶部点“加入群组”。不加入的话，Google Play 会提示应用不可用。",
     "android_join": "打开群组",
     "android_s2": "然后成为测试者",
-    "android_s2_hint": "几分钟后，用同一个 Google 账号：成为测试者，然后从 Google Play 下载应用。",
+    "android_s2_hint": "用同一个 Google 账号：成为测试者，然后从 Google Play 下载应用。Google Play 不会立刻识别新加入群组的成员，有时要等半小时左右。如果提示应用不可用，请稍等片刻再重新打开链接。",
     "android_go": "打开 Google Play"
   },
   "signin": {

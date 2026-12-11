@@ -158,7 +158,7 @@
     "android_s1_hint": "En haut de la page du groupe, appuie sur « Rejoindre le groupe ». Sinon, Google Play dira que l’app n’est pas disponible.",
     "android_join": "Ouvrir le groupe",
     "android_s2": "Puis deviens testeur",
-    "android_s2_hint": "Quelques minutes plus tard, avec le même compte Google : deviens testeur, puis télécharge l’app sur Google Play.",
+    "android_s2_hint": "Avec le même compte Google : deviens testeur, puis télécharge l’app sur Google Play. Google Play ne voit pas tout de suite un nouveau membre du groupe — parfois jusqu’à une demi-heure. S’il indique que l’app n’est pas disponible, patiente un peu et rouvre le lien.",
     "android_go": "Ouvrir Google Play",
     "android_req": "Android 8 et Wear OS 3 ou plus récent",
     "web_short": "Envoyer et régler dans le navigateur. Les signaux n’arrivent que tant que l’onglet est ouvert.",
@@ -236,7 +236,7 @@
     "android_s1_hint": "En haut de la page du groupe, appuie sur « Rejoindre le groupe ». Sinon, Google Play dira que l’app n’est pas disponible.",
     "android_join": "Ouvrir le groupe",
     "android_s2": "Puis deviens testeur",
-    "android_s2_hint": "Quelques minutes plus tard, avec le même compte Google : deviens testeur, puis télécharge l’app sur Google Play.",
+    "android_s2_hint": "Avec le même compte Google : deviens testeur, puis télécharge l’app sur Google Play. Google Play ne voit pas tout de suite un nouveau membre du groupe — parfois jusqu’à une demi-heure. S’il indique que l’app n’est pas disponible, patiente un peu et rouvre le lien.",
     "android_go": "Ouvrir Google Play"
   },
   "signin": {
