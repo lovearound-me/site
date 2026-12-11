@@ -53,10 +53,11 @@
   and takes a fresh ID token, then hands it back as usual; «Позже» hands it
   back now. Nothing is blocked today. Once the server asks for a confirmed
   address (403 email_not_verified, the check it switches on later), set
-  VERIFY_REQUIRED: then an email account that isn't confirmed gets the
-  screen at every sign-in, without «Позже». ?verify=1 does the same for one
-  visit (an app that was refused can open the page so), and so does the
-  server's 403 to the Telegram link.
+  VERIFY_FROM to the same moment it does: an unconfirmed email account made
+  since then gets the screen at every sign-in, without «Позже» (a date far
+  back: every unconfirmed one). ?verify=1 does the same for one visit (an
+  app that was refused can open the page so), and so does the server's 403
+  to the Telegram link.
 -->
 <div class="page">
 <header class="top"><div class="wrap"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9C1.4 8.6 3.6 5 7.2 5c2.1 0 3.5 1.1 4.8 2.9C13.3 6.1 14.7 5 16.8 5c3.6 0 5.8 3.6 4.5 7-1.8 4.4-9.3 9-9.3 9z"/></svg>lovearound</a></div></header>
@@ -121,9 +122,8 @@
   const telegram = params.get('telegram') === '1';
   // Firebase's emails (the new password, the link to confirm) in the page's language.
   auth.languageCode = document.documentElement.lang;
-  // See the comment at the top: on once the server checks the address.
-  const VERIFY_REQUIRED = false;
-  const verifyNeeded = VERIFY_REQUIRED || params.get('verify') === '1';
+  // See the comment at the top: when the server's check starts, e.g. '2026-12-20T00:00:00Z'.
+  const VERIFY_FROM = null;
 
   const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
     .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
@@ -363,9 +363,9 @@
         // The link to confirm the address; not sent (offline, too many tries):
         // «Отправить ещё раз» is right there.
         await sendLink(user).catch(() => {});
-        return showVerify(user, verifyNeeded, false);
+        return showVerify(user, mustConfirm(user), false);
       }
-      if (verifyNeeded && unconfirmed(user)) return showVerify(user, true, true);
+      if (mustConfirm(user)) return showVerify(user, true, true);
       await finish(user);
     } catch (e) {
       note(authText(e));
@@ -376,6 +376,9 @@
   });
   // ---- «Проверь почту» (see the comment at the top) ----
   const unconfirmed = (user) => !user.emailVerified && user.providerData.some((p) => p.providerId === 'password');
+  // The server will refuse this one: no «Позже».
+  const mustConfirm = (user) => unconfirmed(user) && (params.get('verify') === '1'
+    || (VERIFY_FROM != null && Date.parse(user.metadata.creationTime) >= Date.parse(VERIFY_FROM)));
   const RESEND_AFTER = 60 * 1000;
   let sentAt = 0, verifying = null, ticker = null, checking = false;
   async function sendLink(user) {
