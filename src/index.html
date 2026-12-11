@@ -43,10 +43,10 @@
       <a class="nl" href="#w-platform">{{nav.how}}</a>
       <a class="nl" href="#w-faq">{{nav.faq}}</a>
       <a class="nl" href="/docs">{{nav.docs}}</a>
-      <a class="nl" href="https://t.me/LoveAroundHelpBot">Telegram</a>
+      <a class="nl" href="https://t.me/LoveAroundHelpBot" target="_blank" rel="noopener">Telegram</a>
       {{@langmenu}}
       <a class="btn sm on-desk" href="#w-get">{{nav.download}}</a>
-      <a class="btn sm on-mob" href="{{@app}}">{{nav.open}}</a>
+      <a class="btn sm on-mob" href="{{@app}}" target="_blank" rel="noopener">{{nav.open}}</a>
       <div class="burger-box">
         <button class="burger" type="button" id="m-btn" aria-expanded="false" aria-controls="m-menu" aria-label="{{nav.menu}}">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M3 5h14"/><path class="b2" d="M3 10h14"/><path class="b3" d="M3 15h14"/></svg>
@@ -55,7 +55,7 @@
           <a href="#w-platform">{{nav.how}}</a>
           <a href="#w-faq">{{nav.faq}}</a>
           <a href="/docs">{{nav.docs}}</a>
-          <a href="https://t.me/LoveAroundHelpBot">Telegram</a>
+          <a href="https://t.me/LoveAroundHelpBot" target="_blank" rel="noopener">Telegram</a>
         </div>
       </div>
     </nav>
@@ -74,7 +74,7 @@
         <p class="text measure">{{hero.text}}</p>
         <div class="cta" style="margin-top:8px">
           <a class="btn on-desk" href="#w-get">{{hero.cta}}</a>
-          <a class="btn on-mob" href="{{@app}}">{{hero.open}}</a>
+          <a class="btn on-mob" href="{{@app}}" target="_blank" rel="noopener">{{hero.open}}</a>
           <a class="link" href="#w-platform">{{hero.how}}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
@@ -270,14 +270,14 @@
             <div class="plat" id="ios">
               <p class="grow">{{get.ios_text}}</p>
               <p class="tabnote">{{get.ios_note}}</p>
-              <div class="o"><a class="store" href="https://apps.apple.com/app/id6836707264"><img src="/img/app-store/{{@lang}}.svg" alt="{{get.ios_go}}"></a><small class="beta-l">{{get.ios_beta}} <a href="https://testflight.apple.com/join/WpbcxCJ7">{{get.ios_beta_go}}</a></small><small>{{get.ios_req}}</small></div>
+              <div class="o"><a class="store" href="https://apps.apple.com/app/id6836707264" target="_blank" rel="noopener"><img src="/img/app-store/{{@lang}}.svg" alt="{{get.ios_go}}"></a><small class="beta-l">{{get.ios_beta}} <a href="https://testflight.apple.com/join/WpbcxCJ7" target="_blank" rel="noopener">{{get.ios_beta_go}}</a></small><small>{{get.ios_req}}</small></div>
             </div>
             <div class="plat" id="android" hidden>
               <p class="grow">{{get.android_text}}</p>
               <p class="tabnote">{{get.android_note}}</p>
               <div class="st">
-                <div class="s"><span class="k">1</span><div><b>{{get.android_s1}}</b><p>{{get.android_s1_hint}}</p></div><a class="btn" href="https://groups.google.com/g/lovearound-testers">{{get.android_join}}</a></div>
-                <div class="s"><span class="k">2</span><div><b>{{get.android_s2}}</b><p>{{get.android_s2_hint}}</p></div><a class="btn" href="https://play.google.com/apps/testing/me.lovearound.android">{{get.android_go}}</a></div>
+                <div class="s"><span class="k">1</span><div><b>{{get.android_s1}}</b><p>{{get.android_s1_hint}}</p></div><a class="btn" href="https://groups.google.com/g/lovearound-testers" target="_blank" rel="noopener">{{get.android_join}}</a></div>
+                <div class="s"><span class="k">2</span><div><b>{{get.android_s2}}</b><p>{{get.android_s2_hint}}</p></div><a class="btn" href="https://play.google.com/apps/testing/me.lovearound.android" target="_blank" rel="noopener">{{get.android_go}}</a></div>
                 <small>{{get.android_req}}</small>
               </div>
             </div>
@@ -285,8 +285,8 @@
         </div>
         <span class="lite-l">{{get.no_install}}</span>
         <div class="lite">
-          <a class="row" id="web" href="{{@app}}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></span><span class="t"><b>{{get.web}}</b><small>{{get.web_short}}</small></span><span class="go">{{get.open}}</span></a>
-          <a class="row" id="tg" href="https://t.me/LoveAroundMeBot"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.6.7 1.1.3l2.6-2.2 5 3.7c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3zM9.4 14.3l8.7-5.5c.4-.3.8-.1.5.2l-7.2 6.5-.3 3.1-1.7-4.3z"/></svg></span><span class="t"><b>{{get.tg}}</b><small>{{get.tg_short}}</small></span><span class="go">{{get.open}}</span></a>
+          <a class="row" id="web" href="{{@app}}" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></span><span class="t"><b>{{get.web}}</b><small>{{get.web_short}}</small></span><span class="go">{{get.open}}</span></a>
+          <a class="row" id="tg" href="https://t.me/LoveAroundMeBot" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.6.7 1.1.3l2.6-2.2 5 3.7c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.3zM9.4 14.3l8.7-5.5c.4-.3.8-.1.5.2l-7.2 6.5-.3 3.1-1.7-4.3z"/></svg></span><span class="t"><b>{{get.tg}}</b><small>{{get.tg_short}}</small></span><span class="go">{{get.open}}</span></a>
         </div>
         <div class="help">
           <p class="src">{{get.source}}</p>
@@ -327,7 +327,7 @@
         <p>{{end.text}}</p>
       </div>
       <a class="btn on-desk" href="#w-get">{{hero.cta}}</a>
-      <a class="btn on-mob" href="{{@app}}">{{hero.open}}</a>
+      <a class="btn on-mob" href="{{@app}}" target="_blank" rel="noopener">{{hero.open}}</a>
     </div>
   </div>
   </section>
@@ -345,7 +345,7 @@
 <footer class="dark">
   <div class="wrap">
     <span class="motto">{{footer.motto}}</span>
-    <span><a href="https://github.com/lovearound-me">GitHub</a> · <a href="https://t.me/LoveAroundHelpBot">Telegram</a> · <a href="/privacy">Privacy</a> · © 2026 lovearound</span>
+    <span><a href="https://github.com/lovearound-me" target="_blank" rel="noopener">GitHub</a> · <a href="https://t.me/LoveAroundHelpBot" target="_blank" rel="noopener">Telegram</a> · <a href="/privacy">Privacy</a> · © 2026 lovearound</span>
   </div>
 </footer>
 
