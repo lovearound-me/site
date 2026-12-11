@@ -78,9 +78,11 @@
                 <li><a href="#gatt">The GATT service</a></li>
                 <li><a href="#framing">Framing</a></li>
                 <li><a href="#bonding">Bonding and <code>forget</code></a></li>
+                <li><a href="#advertising">Advertising</a></li>
                 <li><a href="#hearts">How hearts arrive</a></li>
                 <li><a href="#ancs">ANCS rules</a></li>
                 <li><a href="#ble-server">On the server</a></li>
+                <li><a href="#ble-checklist">Checklist for makers</a></li>
               </ul>
             </li>
             <li><a href="#compat">Compatibility</a></li>
@@ -371,7 +373,7 @@
         <tr><td><code>event</code></td><td>phone&nbsp;→&nbsp;toy</td><td>A signal: the same object as on the <a href="/docs/ws#event">stream</a></td></tr>
         <tr><td><code>preview</code></td><td>phone&nbsp;→&nbsp;toy</td><td><b>Try it</b></td></tr>
         <tr><td><code>press</code></td><td>toy&nbsp;→&nbsp;phone</td><td><code>{ "type": "press", "part": "btn", "gesture": "press" }</code>; <code>gesture</code> is <code>press</code>, <code>long_press</code> or <code>double_press</code></td></tr>
-        <tr><td><code>forget</code></td><td>phone&nbsp;→&nbsp;toy</td><td>Erase the bond and the values, see <a href="#bonding">below</a></td></tr>
+        <tr><td><code>forget</code></td><td>phone&nbsp;→&nbsp;toy</td><td>Removed in the app: erase the account and the values, keep the bond and the address, see <a href="#bonding">below</a></td></tr>
         <tr><td><code>contacts</code></td><td>phone&nbsp;→&nbsp;toy</td><td>For a toy with <code>send</code> and a screen: <code>{ "type": "contacts", "contacts": [ { "id", "label", "close", "rgb": "#RRGGBB" } ] }</code>. The people the device’s <code>book</code> shows, as <code>GET /v1/contacts</code> gives them to a device; at most 40, labels cut to 24 characters. Sent when the list changes</td></tr>
         <tr><td><code>signal</code></td><td>toy&nbsp;→&nbsp;phone</td><td>A heart picked on the toy’s screen: <code>{ "type": "signal", "to": { "contact": "…" } }</code> or <code>"to": { "anyone": true }</code>. The phone sends it as <code>POST /v1/events</code></td></tr>
         <tr><td><code>sent</code></td><td>phone&nbsp;→&nbsp;toy</td><td>How that went: <code>{ "type": "sent", "code": 202 }</code>, the HTTP status (<code>202</code> sent, <code>429</code> the hour’s heart to anyone is spent, <code>404</code>, <code>400</code>, <code>403</code>), or <code>-1</code> with no network</td></tr>
@@ -389,13 +391,24 @@
     <h3 id="bonding">Bonding and <code>forget</code></h3>
     <ul>
       <li>Every characteristic needs an encrypted, bonded link. A phone that isn’t the bonded one gets nothing.</li>
-      <li><code>forget</code> and a factory reset erase the bond and the values, and on a board with Wi‑Fi also the token, the Wi‑Fi and the way it picked: it comes back in setup mode.</li>
+      <li><b><code>forget</code> from the app is soft.</b> It erases the account, the token, the Wi‑Fi, the way the device picked, the values and the bonded phone’s id: the device comes back in setup mode. <b>The bond keys and the Bluetooth address stay.</b> The same iPhone then adds the device again without a trip to Settings; another phone can too, in setup mode, and its new bond replaces the old one.</li>
+      <li><b>A full reset erases everything and changes the address.</b> The reset on the device itself (on a board with buttons, the buttons) erases the bonds too. Keep the device’s static random address in its own memory and make a new one after a full reset: to iOS that is a new device, and the old entry in Settings stays dead and harms nothing. Don’t make the address from the chip’s MAC. With the old address, iOS would try its old key, be refused and never offer to pair again, and the app would wait on “Couldn’t reach the toy” until the person forgets the device in Settings by hand.</li>
+      <li><b>Updating from older firmware:</b> if the device was bonded under a firmware that made its address some other way, keep that address on the first boot of the new one and store it. Otherwise the phone loses the device.</li>
       <li>iOS can’t unpair from an app. So <b>Disconnect</b> in the app sends <code>forget</code> when the toy is near, and says how to reset it when it isn’t.</li>
+    </ul>
+
+    <h3 id="advertising">Advertising</h3>
+    <ul>
+      <li><b>In setup mode:</b> advertise our <a href="#gatt">service</a>, <code>80e80001-eb5b-4050-86c3-f6516f771280</code>, so the app’s search finds the device.</li>
+      <li><b>Once bonded:</b> advertise a <b>Service Solicitation for ANCS</b> instead: AD type <code>0x15</code> (list of 128-bit Service Solicitation UUIDs) with <code>7905F431-B5CE-4E99-A40F-4B1E122D00D0</code>. This is what makes iOS connect to its bonded accessory by itself, as notification-only bands do, with nothing of ours running on the phone.</li>
+      <li>Two 128-bit UUIDs don’t fit in the 31 bytes together. That’s fine: the app reconnects by its identifier for the device and doesn’t read the advertising.</li>
+      <li>The name, <code>LoveAround-XXXX</code>, goes in the scan response, in both modes.</li>
     </ul>
 
     <h3 id="hearts">How hearts arrive</h3>
     <ul>
-      <li><b>iPhone:</b> iOS hands notifications to a bonded accessory by itself, through ANCS, even with our app asleep. The toy shows a heart for a lovearound notification, following the <a href="#ancs">ANCS rules</a>. This works while lovearound notifications are allowed on the phone and the phone is near; the phone’s quiet hours and its “someone out there” setting apply.</li>
+      <li><b>iPhone:</b> iOS hands notifications to a bonded accessory by itself, through ANCS, even with our app asleep, and even after it was swiped away. The toy shows a heart for a lovearound notification, following the <a href="#ancs">ANCS rules</a>. This works while lovearound notifications are allowed on the phone, <b>Share System Notifications</b> is on for the device (Settings → Bluetooth → ⓘ next to it) and the phone is near; the phone’s quiet hours and its “someone out there” setting apply.</li>
+      <li><b>iPhone, app swiped away:</b> iOS keeps the link by itself (Settings shows the device as Connected), but our app isn’t on it. Only receiving through ANCS works then: settings, the list of people and sending wait until the app is opened.</li>
       <li><b>iPhone, app open:</b> then the app shows no banner, so iOS forwards nothing, and the open app writes <code>event</code> itself.</li>
       <li><b>Android:</b> the server’s push wakes our app, and it writes <code>event</code>.</li>
       <li><b>Merge:</b> a trigger that comes while a heart is showing joins it. This also covers one heart that arrives both ways.</li>
@@ -409,6 +422,7 @@
       <li><b>Only <code>me.lovearound.ios</code>.</b> Ignore every other app.</li>
       <li><b>No subtitle is a heart.</b> A heart notification never has a subtitle. Any other notification the app may add will have one: ignore it. Ask for the subtitle only of a <code>me.lovearound.ios</code> notification.</li>
       <li><b>No replays.</b> Skip notifications flagged <code>PreExisting</code> and the events <code>Modified</code> and <code>Removed</code>: act only on a fresh <code>Added</code>. Otherwise every reconnect would show old hearts again.</li>
+      <li><b>On any encrypted link.</b> Listen to ANCS whenever the bonded phone is connected over an encrypted link, not only while our app is subscribed to <code>tx</code>. After the app is swiped away iOS keeps the link for ANCS and nobody subscribes; firmware that waits for the subscription loses those hearts.</li>
     </ol>
     <p>What iOS still does: a Focus doesn’t stop the forwarding, and a Scheduled Summary forwards late. Apple’s Accessory Notifications, where the person picks which apps an accessory gets (in the EU, iOS 26.4 and later), comes later.</p>
 
@@ -418,6 +432,15 @@
       <li>The server can’t deliver to the toy itself: the toy shows what the phone gets. So its card hides who can reach it, <code>accept_anyone</code> and <code>quiet_hours</code> are refused with <code>400</code> <code>phone_link</code> (<code>quiet_hours: null</code> passes), <code>preview</code> answers <code>409</code> <code>phone_link</code> (the phone writes it to the toy itself), and its <code>online</code> is missing.</li>
       <li><code>capabilities</code> travel inside <code>settings</code>, so switching off <b>Receives hearts</b> reaches the toy too.</li>
     </ul>
+
+    <h3 id="ble-checklist">Checklist for makers</h3>
+    <ol>
+      <li>A static random address of the device’s own, kept in its memory, and a new one after a full reset (<a href="#bonding">bonding</a>).</li>
+      <li><code>forget</code> from the app leaves the bond keys and the address alone.</li>
+      <li>Once bonded, the ANCS solicitation in the <a href="#advertising">advertising</a>.</li>
+      <li>ANCS on any encrypted link with the bonded phone (<a href="#ancs">ANCS rules</a>).</li>
+      <li>Try it: remove the device in the app, then add it again without Settings; reset it on the device, then add it again; swipe the app away, then send it a heart: it arrives.</li>
+    </ol>
 
     <h2 id="compat">Compatibility</h2>
     <ul>
