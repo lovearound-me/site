@@ -50,12 +50,12 @@
   Confirming the address: an account made here with an email and a password
   gets Firebase's email with a link (in the page's language) and «Проверь
   почту» before the session goes back: «Я подтвердил(а)» reloads the account
-  and takes a fresh ID token, then hands it back as usual; «Позже» hands it
-  back now. Nothing is blocked today. Once the server asks for a confirmed
-  address (403 email_not_verified, the check it switches on later), set
-  VERIFY_FROM to the same moment it does: an unconfirmed email account made
-  since then gets the screen at every sign-in, without «Позже» (a date far
-  back: every unconfirmed one). ?verify=1 does the same for one visit (an
+  and takes a fresh ID token, then hands it back as usual. An unconfirmed
+  email account made since VERIFY_FROM gets the screen at every sign-in,
+  without «Позже»: the date is set far back, so that is every one, while the
+  server does not check yet (later its 403 email_not_verified will). Set it
+  to null and the screen comes only after making the account, with «Позже»,
+  which hands the session back now. ?verify=1 asks for it for one visit (an
   app that was refused can open the page so), and so does the server's 403
   to the Telegram link.
 -->
@@ -122,8 +122,8 @@
   const telegram = params.get('telegram') === '1';
   // Firebase's emails (the new password, the link to confirm) in the page's language.
   auth.languageCode = document.documentElement.lang;
-  // See the comment at the top: when the server's check starts, e.g. '2026-12-20T00:00:00Z'.
-  const VERIFY_FROM = null;
+  // See the comment at the top: every unconfirmed email account, made at any time.
+  const VERIFY_FROM = '2000-01-01T00:00:00Z';
 
   const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
     .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
@@ -392,11 +392,12 @@
       ? T.verify_resend_in.replace('{time}', '0:' + String(Math.ceil(left / 1000)).padStart(2, '0'))
       : T.verify_resend;
   }
-  // `needed`: the server asks for it, no «Позже». `send`: no email went out yet here.
+  // `needed`: no «Позже». `send`: no email went out yet here (one goes now);
+  // false right after making the account, so the text says it was sent.
   function showVerify(user, needed, send) {
     verifying = user;
     $('title').textContent = T.verify_title;
-    const lead = needed ? T.verify_needed : T.verify_text;
+    const lead = needed && send ? T.verify_needed : T.verify_text;
     const [before, after = ''] = lead.split('{email}');
     const address = document.createElement('b');
     address.textContent = user.email || '';
