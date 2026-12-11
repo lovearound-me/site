@@ -280,6 +280,18 @@
     "need_password": "Saisis ton mot de passe",
     "too_many": "Trop de tentatives, réessaie un peu plus tard",
     "disabled": "Ce compte est désactivé",
-    "offline": "Pas de connexion, vérifie ton internet"
+    "offline": "Pas de connexion, vérifie ton internet",
+    "verify_title": "Regarde tes e-mails",
+    "verify_text": "On t’a envoyé un e-mail à {email}. Ouvre le lien qu’il contient pour confirmer que l’adresse est bien à toi.",
+    "verify_needed": "Il ne reste qu’à confirmer ton adresse : ouvre le lien de l’e-mail envoyé à {email}.",
+    "verify_done": "J’ai confirmé",
+    "verify_checking": "Vérification…",
+    "verify_not_yet": "Pas encore confirmé. Ouvre le lien de l’e-mail, puis réessaie.",
+    "verify_resend": "Renvoyer",
+    "verify_resend_in": "Renvoyer dans {time}",
+    "verify_resent": "Renvoyé",
+    "verify_spam": "Pas d’e-mail ? Jette un œil dans les spams.",
+    "verify_out": "Mauvaise adresse ? Se déconnecter",
+    "verify_later": "Plus tard"
   }
 }

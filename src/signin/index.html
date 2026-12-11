@@ -46,6 +46,17 @@
   to the account right after (`pending`, memory only). When that is lost (a
   reload, another tab), a mark in localStorage, the way's name alone, makes
   the done screen say where to add it by hand.
+
+  Confirming the address: an account made here with an email and a password
+  gets Firebase's email with a link (in the page's language) and «Проверь
+  почту» before the session goes back: «Я подтвердил(а)» reloads the account
+  and takes a fresh ID token, then hands it back as usual; «Позже» hands it
+  back now. Nothing is blocked today. Once the server asks for a confirmed
+  address (403 email_not_verified, the check it switches on later), set
+  VERIFY_REQUIRED: then an email account that isn't confirmed gets the
+  screen at every sign-in, without «Позже». ?verify=1 does the same for one
+  visit (an app that was refused can open the page so), and so does the
+  server's 403 to the Telegram link.
 -->
 <div class="page">
 <header class="top"><div class="wrap"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9C1.4 8.6 3.6 5 7.2 5c2.1 0 3.5 1.1 4.8 2.9C13.3 6.1 14.7 5 16.8 5c3.6 0 5.8 3.6 4.5 7-1.8 4.4-9.3 9-9.3 9z"/></svg>lovearound</a></div></header>
@@ -66,6 +77,12 @@
       <button class="btn" id="submit" type="submit" data-t="submit"></button>
       <div class="links"><button type="button" id="formback" data-t="form_back"></button><button type="button" id="forgot" data-t="forgot"></button></div>
     </form>
+    <div class="signin-form verify" id="verify" hidden>
+      <button class="btn" id="vdone" type="button" data-t="verify_done"></button>
+      <button class="btn white" id="vresend" type="button" data-t="verify_resend"></button>
+      <p class="verify-spam" data-t="verify_spam"></p>
+      <div class="links"><button type="button" id="vout" data-t="verify_out"></button><button type="button" id="vlater" data-t="verify_later"></button></div>
+    </div>
     <p class="form-msg" id="note" role="status" hidden></p>
     <a class="btn" id="back" href="#" data-t="back" hidden></a>
     <p class="way-hint" id="hint" hidden><span id="hinttext"></span> <a href="https://app.lovearound.me/#/settings/signin" data-t="add_link"></a></p>
@@ -82,7 +99,8 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
   import { getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, signOut, inMemoryPersistence, setPersistence,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, linkWithCredential }
+    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, linkWithCredential,
+    sendEmailVerification }
     from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
   const app = initializeApp({
@@ -101,6 +119,11 @@
   const $ = (id) => document.getElementById(id);
   const T = lovearoundLang.apply({{@strings}});
   const telegram = params.get('telegram') === '1';
+  // Firebase's emails (the new password, the link to confirm) in the page's language.
+  auth.languageCode = document.documentElement.lang;
+  // See the comment at the top: on once the server checks the address.
+  const VERIFY_REQUIRED = false;
+  const verifyNeeded = VERIFY_REQUIRED || params.get('verify') === '1';
 
   const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
     .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
@@ -133,6 +156,9 @@
       method: 'POST',
       headers: { authorization: 'Bearer ' + await user.getIdToken() },
     });
+    if (resp.status === 403 && (await resp.json().catch(() => ({}))).error === 'email_not_verified') {
+      throw Object.assign(new Error('not verified'), { code: 'email_not_verified' });
+    }
     if (!resp.ok) throw new Error('telegram link: ' + resp.status);
     return (await resp.json()).url;
   }
@@ -154,8 +180,17 @@
   async function finish(user) {
     const missed = await addPending(user);
     const session = { uid: user.uid, email: user.email || '', rt: user.refreshToken };
+    let link = null;
+    if (telegram) {
+      try {
+        link = await telegramLink(user);
+      } catch (e) {
+        if (e.code !== 'email_not_verified') throw e;
+        return showVerify(user, true, true);
+      }
+    }
     const back = telegram
-      ? await telegramLink(user)
+      ? link
       : key
       ? 'lovearound://signin?' + new URLSearchParams({ state, ...await seal(session) })
       : 'needed://signin?' + new URLSearchParams({ state, ...session });
@@ -163,7 +198,7 @@
     $('title').textContent = T.done;
     $('text').textContent = telegram ? T.telegram_done : T.done_text;
     $('text').hidden = false;
-    $('choices').hidden = $('form').hidden = $('note').hidden = true;
+    $('choices').hidden = $('form').hidden = $('verify').hidden = $('note').hidden = true;
     $('back').href = back;
     $('back').hidden = false;
     if (missed) {
@@ -296,13 +331,13 @@
   }
   async function withEmail(email, password) {
     try {
-      return (await signInWithEmailAndPassword(auth, email, password)).user;
+      return { user: (await signInWithEmailAndPassword(auth, email, password)).user, made: false };
     } catch (e) {
       // With email enumeration protection on, a wrong password and a missing
       // account look the same: try to make it.
       if (!['auth/user-not-found', 'auth/invalid-credential', 'auth/invalid-login-credentials'].includes(e.code)) throw e;
       try {
-        return (await createUserWithEmailAndPassword(auth, email, password)).user;
+        return { user: (await createUserWithEmailAndPassword(auth, email, password)).user, made: true };
       } catch (made) {
         // The account is there, so it was the password.
         throw made.code === 'auth/email-already-in-use' ? Object.assign(new Error(), { code: 'auth/wrong-password' }) : made;
@@ -323,7 +358,15 @@
     $('submit').textContent = T.busy;
     try {
       await ready;
-      await finish(await withEmail(email, password));
+      const { user, made } = await withEmail(email, password);
+      if (made) {
+        // The link to confirm the address; not sent (offline, too many tries):
+        // «Отправить ещё раз» is right there.
+        await sendLink(user).catch(() => {});
+        return showVerify(user, verifyNeeded, false);
+      }
+      if (verifyNeeded && unconfirmed(user)) return showVerify(user, true, true);
+      await finish(user);
     } catch (e) {
       note(authText(e));
     } finally {
@@ -331,6 +374,99 @@
       $('submit').textContent = T.submit;
     }
   });
+  // ---- «Проверь почту» (see the comment at the top) ----
+  const unconfirmed = (user) => !user.emailVerified && user.providerData.some((p) => p.providerId === 'password');
+  const RESEND_AFTER = 60 * 1000;
+  let sentAt = 0, verifying = null, ticker = null, checking = false;
+  async function sendLink(user) {
+    sentAt = Date.now();
+    await sendEmailVerification(user);
+  }
+  function resendLabel() {
+    const left = Math.max(0, sentAt + RESEND_AFTER - Date.now());
+    $('vresend').disabled = left > 0;
+    $('vresend').textContent = left > 0
+      ? T.verify_resend_in.replace('{time}', '0:' + String(Math.ceil(left / 1000)).padStart(2, '0'))
+      : T.verify_resend;
+  }
+  // `needed`: the server asks for it, no «Позже». `send`: no email went out yet here.
+  function showVerify(user, needed, send) {
+    verifying = user;
+    $('title').textContent = T.verify_title;
+    const lead = needed ? T.verify_needed : T.verify_text;
+    const [before, after = ''] = lead.split('{email}');
+    const address = document.createElement('b');
+    address.textContent = user.email || '';
+    $('text').replaceChildren(before, address, after);
+    $('text').hidden = false;
+    $('choices').hidden = $('form').hidden = true;
+    $('verify').hidden = false;
+    $('vlater').hidden = needed;
+    note('');
+    if (send) sendLink(user).catch(() => {});
+    resendLabel();
+    clearInterval(ticker);
+    ticker = setInterval(resendLabel, 1000);
+  }
+  function leaveVerify() {
+    verifying = null;
+    clearInterval(ticker);
+    $('verify').hidden = true;
+  }
+  // `quiet`: back in the tab, nothing to say if it isn't done yet.
+  async function check(quiet) {
+    const user = verifying;
+    if (!user || checking) return;
+    checking = true;
+    $('vdone').disabled = true;
+    $('vdone').textContent = T.verify_checking;
+    if (!quiet) note('');
+    try {
+      await user.reload();
+      if (user.emailVerified) {
+        // The token the app gets next must say so: a fresh one now.
+        await user.getIdToken(true);
+        leaveVerify();
+        await finish(user);
+      } else if (!quiet) note(T.verify_not_yet);
+    } catch (e) {
+      if (!quiet) note(authText(e));
+    } finally {
+      checking = false;
+      $('vdone').disabled = false;
+      $('vdone').textContent = T.verify_done;
+    }
+  }
+  $('vdone').addEventListener('click', () => check(false));
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check(true));
+  $('vresend').addEventListener('click', async () => {
+    if (!verifying || Date.now() < sentAt + RESEND_AFTER) return;
+    try {
+      await sendLink(verifying);
+      note(T.verify_resent);
+    } catch (e) {
+      note(authText(e));
+    }
+    resendLabel();
+  });
+  $('vlater').addEventListener('click', async () => {
+    const user = verifying;
+    leaveVerify();
+    try {
+      await finish(user);
+    } catch (e) {
+      $('text').textContent = T.failed;
+    }
+  });
+  $('vout').addEventListener('click', async () => {
+    leaveVerify();
+    await signOut(auth).catch(() => {});
+    $('title').textContent = telegram ? T.hello : T.heading;
+    $('text').textContent = telegram ? T.telegram_text : T.text;
+    $('password').value = '';
+    showForm(true);
+  });
+
   $('forgot').addEventListener('click', async () => {
     const email = $('email').value.trim();
     if (!email) return note(T.reset_first);

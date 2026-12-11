@@ -280,6 +280,18 @@
     "need_password": "Enter your password",
     "too_many": "Too many attempts, try again a bit later",
     "disabled": "This account is disabled",
-    "offline": "No connection, check your internet"
+    "offline": "No connection, check your internet",
+    "verify_title": "Check your email",
+    "verify_text": "We sent an email to {email}. Open the link in it to confirm the address is yours.",
+    "verify_needed": "Just one more step: confirm your email with the link we sent to {email}.",
+    "verify_done": "I’ve confirmed it",
+    "verify_checking": "Checking…",
+    "verify_not_yet": "Not confirmed yet. Open the link in the email, then try again.",
+    "verify_resend": "Send again",
+    "verify_resend_in": "Send again in {time}",
+    "verify_resent": "Sent again",
+    "verify_spam": "No email? Have a look in Spam.",
+    "verify_out": "Wrong email? Sign out",
+    "verify_later": "Later"
   }
 }

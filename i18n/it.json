@@ -280,6 +280,18 @@
     "need_password": "Inserisci la password",
     "too_many": "Troppi tentativi, riprova tra poco",
     "disabled": "Questo account è disattivato",
-    "offline": "Nessuna connessione, controlla internet"
+    "offline": "Nessuna connessione, controlla internet",
+    "verify_title": "Controlla la tua email",
+    "verify_text": "Ti abbiamo mandato un’email a {email}. Apri il link che contiene per confermare che l’indirizzo è tuo.",
+    "verify_needed": "Manca solo la conferma dell’email: apri il link nel messaggio arrivato a {email}.",
+    "verify_done": "Ho confermato",
+    "verify_checking": "Controllo…",
+    "verify_not_yet": "Non risulta ancora confermato. Apri il link nell’email e riprova.",
+    "verify_resend": "Invia di nuovo",
+    "verify_resend_in": "Invia di nuovo tra {time}",
+    "verify_resent": "Inviata di nuovo",
+    "verify_spam": "Niente email? Dai un’occhiata nello spam.",
+    "verify_out": "Indirizzo sbagliato? Esci",
+    "verify_later": "Più tardi"
   }
 }

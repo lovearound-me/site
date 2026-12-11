@@ -280,6 +280,18 @@
     "need_password": "Masukkan kata sandi",
     "too_many": "Terlalu banyak percobaan, coba lagi sebentar lagi",
     "disabled": "Akun ini dinonaktifkan",
-    "offline": "Tidak ada koneksi, cek internet"
+    "offline": "Tidak ada koneksi, cek internet",
+    "verify_title": "Cek emailmu",
+    "verify_text": "Kami sudah mengirim email ke {email}. Buka tautan di dalamnya untuk memastikan alamat ini milikmu.",
+    "verify_needed": "Tinggal konfirmasi email: buka tautan di email yang dikirim ke {email}.",
+    "verify_done": "Sudah saya konfirmasi",
+    "verify_checking": "Memeriksa…",
+    "verify_not_yet": "Belum terkonfirmasi. Buka tautan di email, lalu coba lagi.",
+    "verify_resend": "Kirim lagi",
+    "verify_resend_in": "Kirim lagi dalam {time}",
+    "verify_resent": "Sudah dikirim lagi",
+    "verify_spam": "Email belum datang? Coba cek folder spam.",
+    "verify_out": "Email salah? Keluar",
+    "verify_later": "Nanti"
   }
 }

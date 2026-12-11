@@ -126,6 +126,7 @@ footer a{color:var(--muted)}
 .signin-form .links{display:flex;justify-content:space-between;gap:12px}
 .signin-form .links button{background:none;border:0;padding:4px 0;font-family:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer}
 .signin-form .links button:first-child{color:var(--muted)}
+.card .verify-spam{font-size:14px;line-height:1.5;color:var(--muted);margin:0;text-align:center}
 .card .form-msg{font-size:15px;line-height:1.5;color:var(--accent);max-width:340px;margin:0}
 .choices .all-ways{background:none;border:0;padding:6px 0 0;font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
 .card .way-hint{font-size:15px;line-height:1.5;color:var(--body);max-width:340px;margin:0}

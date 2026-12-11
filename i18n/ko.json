@@ -280,6 +280,18 @@
     "need_password": "비밀번호를 입력하세요",
     "too_many": "시도가 너무 많아요. 잠시 후 다시 시도해 주세요",
     "disabled": "이 계정은 비활성화되었어요",
-    "offline": "연결 없음, 인터넷을 확인하세요"
+    "offline": "연결 없음, 인터넷을 확인하세요",
+    "verify_title": "메일을 확인해 주세요",
+    "verify_text": "{email}(으)로 메일을 보냈어요. 메일 속 링크를 열면 내 주소인지 확인돼요.",
+    "verify_needed": "이메일 인증만 남았어요. {email}(으)로 온 메일 속 링크를 열어 주세요.",
+    "verify_done": "인증했어요",
+    "verify_checking": "확인하는 중…",
+    "verify_not_yet": "아직 인증되지 않았어요. 메일 속 링크를 연 다음 다시 눌러 주세요.",
+    "verify_resend": "다시 보내기",
+    "verify_resend_in": "{time} 후 다시 보내기",
+    "verify_resent": "다시 보냈어요",
+    "verify_spam": "메일이 없나요? 스팸함도 확인해 보세요.",
+    "verify_out": "다른 이메일인가요? 로그아웃",
+    "verify_later": "나중에"
   }
 }

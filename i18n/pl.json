@@ -280,6 +280,18 @@
     "need_password": "Wpisz hasło",
     "too_many": "Za dużo prób, spróbuj za chwilę",
     "disabled": "To konto jest wyłączone",
-    "offline": "Brak połączenia, sprawdź internet"
+    "offline": "Brak połączenia, sprawdź internet",
+    "verify_title": "Sprawdź skrzynkę",
+    "verify_text": "Wysłaliśmy e-mail na {email}. Otwórz link z wiadomości, żeby potwierdzić, że to twój adres.",
+    "verify_needed": "Zostało tylko potwierdzić adres: otwórz link z wiadomości wysłanej na {email}.",
+    "verify_done": "Już potwierdzone",
+    "verify_checking": "Sprawdzamy…",
+    "verify_not_yet": "Jeszcze nie widzimy potwierdzenia. Otwórz link z wiadomości i spróbuj ponownie.",
+    "verify_resend": "Wyślij ponownie",
+    "verify_resend_in": "Wyślij ponownie za {time}",
+    "verify_resent": "Wysłano ponownie",
+    "verify_spam": "Nie ma wiadomości? Zajrzyj do spamu.",
+    "verify_out": "Zły adres? Wyloguj się",
+    "verify_later": "Później"
   }
 }
