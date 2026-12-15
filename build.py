@@ -26,6 +26,9 @@ same keys, and every key must be used: the build stops otherwise.
                         dictionary and /lang.js picks one in the browser.
                         /login/devices (a device's code) is a redirect to the
                         web app (firebase.json).
+  src/email/...       → public/email/index.html, where the links in Firebase's
+                        emails lead (confirm the address, a new password):
+                        one page for all languages too.
 
 {{>name}} in a template is src/_name, put in before the texts: the landing
 page and the invite share their styles and the platform animation this way.
@@ -53,7 +56,10 @@ LOCALES = {"es": "es_ES", "en": "en_US", "pt": "pt_BR", "de": "de_DE", "fr": "fr
            "ko": "ko_KR", "zh": "zh_CN"}
 
 # Sections that belong to the client-side pages, and the page each one is for.
-CLIENT_PAGES = {"signin": "signin/index.html"}
+CLIENT_PAGES = {"signin": "signin/index.html", "email": "email/index.html"}
+# Texts a client-side page takes from another section, so they are written once.
+CLIENT_BORROWS = {"email": ["signin.password_hint", "signin.short_password", "signin.weak_password",
+                            "signin.offline", "signin.disabled"]}
 # Where else a client-side page is served: /signin stays for the apps already out.
 CLIENT_ALSO = {"signin/index.html": ["login/index.html"]}
 
@@ -62,7 +68,7 @@ INVITE, INVITE_DEFAULT = "i/index.html", "en"
 
 
 # Everything build.py writes, removed first so a dropped language leaves nothing.
-GENERATED = ["index.html", "localized", "i", "signin", "login", *LANGS]
+GENERATED = ["index.html", "localized", "i", "signin", "login", "email", *LANGS]
 
 PLACEHOLDER = re.compile(r"\{\{\s*([@\w.]+)\s*\}\}")
 PARTIAL = re.compile(r"\{\{>\s*([\w.-]+)\s*\}\}")
@@ -264,14 +270,15 @@ def main():
             write(OUT / INVITE, page)
     used.update(k for k in flat[default] if k.startswith("invite."))
 
-    # The sign-in page: every language in one page.
+    # The sign-in and email pages: every language in one page.
     for section, rel in CLIENT_PAGES.items():
         page_src = template(rel)
-        table = {lang: dicts[lang][section] for lang in LANGS}
+        borrowed = CLIENT_BORROWS.get(section, [])
+        table = {lang: {**dicts[lang][section], **{k.split(".")[1]: flat[lang][k] for k in borrowed}} for lang in LANGS}
         strings = {k: v for k, v in flat[default].items() if k.startswith(section + ".")}
         page = render(page_src, strings, {
             "lang": default,
-            "strings": json.dumps(table, ensure_ascii=False, separators=(",", ":")),
+            "strings": script_json(table),
         }, set(), f"src/{rel}")
         for out in [rel, *CLIENT_ALSO.get(rel, [])]:
             write(OUT / out, page)

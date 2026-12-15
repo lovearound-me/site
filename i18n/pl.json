@@ -293,5 +293,33 @@
     "verify_spam": "Nie ma wiadomości? Zajrzyj do spamu.",
     "verify_out": "Zły adres? Wyloguj się",
     "verify_later": "Później"
+  },
+  "email": {
+    "title": "E-mail — lovearound",
+    "wait_title": "Chwileczkę…",
+    "wait_text": "Potwierdzamy twój adres e-mail.",
+    "done_title": "Adres potwierdzony",
+    "done_text": "Wróć tam, gdzie zakładasz konto.",
+    "done_note": "Tak świeci ekran, gdy ktoś o tobie myśli.",
+    "or_open": "Albo otwórz Love Around w przeglądarce",
+    "open": "Otwórz Love Around w przeglądarce",
+    "gone_title": "Ten link już nie działa",
+    "gone_text": "Jeśli był już otwierany, wszystko w porządku: adres jest potwierdzony.",
+    "gone_note": "Jeśli Love Around poprosi o potwierdzenie adresu, wyślij sobie nową wiadomość.",
+    "gone_reset": "Poproś o nową wiadomość: przy logowaniu naciśnij „Nie pamiętasz hasła?”.",
+    "off_title": "Brak połączenia",
+    "off_text": "Sprawdź internet i spróbujemy jeszcze raz.",
+    "retry": "Spróbuj ponownie",
+    "fail_title": "Nie udało się",
+    "fail_text": "Spróbuj ponownie trochę później.",
+    "pass_title": "Nowe hasło",
+    "pass_for": "Dla {email}",
+    "pass_label": "Nowe hasło",
+    "pass_save": "Zapisz hasło",
+    "pass_saving": "Zapisujemy…",
+    "show": "Pokaż hasło",
+    "hide": "Ukryj hasło",
+    "saved_title": "Hasło zapisane",
+    "saved_text": "Wróć do Love Around i zaloguj się nowym hasłem."
   }
 }

@@ -293,5 +293,33 @@
     "verify_spam": "E-posta gelmedi mi? Spam klasörüne de bak.",
     "verify_out": "Yanlış e-posta mı? Çıkış yap",
     "verify_later": "Sonra"
+  },
+  "email": {
+    "title": "E-posta — lovearound",
+    "wait_title": "Bir saniye…",
+    "wait_text": "E-posta adresini onaylıyoruz.",
+    "done_title": "E-posta onaylandı",
+    "done_text": "Hesabını oluşturduğun yere geri dön.",
+    "done_note": "Biri seni düşündüğünde ekran işte böyle parlar.",
+    "or_open": "Ya da Love Around’u tarayıcıda aç",
+    "open": "Love Around’u tarayıcıda aç",
+    "gone_title": "Bu bağlantı artık geçerli değil",
+    "gone_text": "Daha önce açıldıysa her şey yolunda: e-postan onaylandı.",
+    "gone_note": "Love Around e-postanı onaylamanı isterse kendine yeni bir e-posta gönder.",
+    "gone_reset": "Yeni bir e-posta iste: giriş yaparken “Şifreni mi unuttun?” seçeneğine dokun.",
+    "off_title": "Bağlantı yok",
+    "off_text": "İnternetini kontrol et, tekrar deneyelim.",
+    "retry": "Tekrar dene",
+    "fail_title": "Olmadı",
+    "fail_text": "Biraz sonra tekrar dene.",
+    "pass_title": "Yeni şifre",
+    "pass_for": "{email} için",
+    "pass_label": "Yeni şifre",
+    "pass_save": "Şifreyi kaydet",
+    "pass_saving": "Kaydediliyor…",
+    "show": "Şifreyi göster",
+    "hide": "Şifreyi gizle",
+    "saved_title": "Şifre kaydedildi",
+    "saved_text": "Love Around’a dön ve yeni şifrenle giriş yap."
   }
 }

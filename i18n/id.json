@@ -293,5 +293,33 @@
     "verify_spam": "Email belum datang? Coba cek folder spam.",
     "verify_out": "Email salah? Keluar",
     "verify_later": "Nanti"
+  },
+  "email": {
+    "title": "Email — lovearound",
+    "wait_title": "Sebentar…",
+    "wait_text": "Kami sedang mengonfirmasi emailmu.",
+    "done_title": "Email terkonfirmasi",
+    "done_text": "Kembali ke tempat kamu membuat akun.",
+    "done_note": "Beginilah layar menyala saat seseorang memikirkanmu.",
+    "or_open": "Atau buka Love Around di browser",
+    "open": "Buka Love Around di browser",
+    "gone_title": "Tautan ini sudah tidak berlaku",
+    "gone_text": "Kalau sudah pernah dibuka, semuanya baik-baik saja: emailmu sudah terkonfirmasi.",
+    "gone_note": "Kalau Love Around memintamu mengonfirmasi email, kirim email baru untuk dirimu.",
+    "gone_reset": "Minta email baru: saat masuk, tekan “Lupa kata sandi?”.",
+    "off_title": "Tidak ada koneksi",
+    "off_text": "Cek internetmu, lalu kita coba lagi.",
+    "retry": "Coba lagi",
+    "fail_title": "Belum berhasil",
+    "fail_text": "Coba lagi sebentar lagi.",
+    "pass_title": "Kata sandi baru",
+    "pass_for": "Untuk {email}",
+    "pass_label": "Kata sandi baru",
+    "pass_save": "Simpan kata sandi",
+    "pass_saving": "Menyimpan…",
+    "show": "Tampilkan kata sandi",
+    "hide": "Sembunyikan kata sandi",
+    "saved_title": "Kata sandi tersimpan",
+    "saved_text": "Kembali ke Love Around dan masuk dengan kata sandi baru."
   }
 }

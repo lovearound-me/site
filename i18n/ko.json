@@ -293,5 +293,33 @@
     "verify_spam": "메일이 없나요? 스팸함도 확인해 보세요.",
     "verify_out": "다른 이메일인가요? 로그아웃",
     "verify_later": "나중에"
+  },
+  "email": {
+    "title": "메일 — lovearound",
+    "wait_title": "잠시만요…",
+    "wait_text": "메일 주소를 인증하고 있어요.",
+    "done_title": "메일 인증 완료",
+    "done_text": "계정을 만들던 곳으로 돌아가 주세요.",
+    "done_note": "누군가 나를 생각하면 화면이 이렇게 빛나요.",
+    "or_open": "또는 브라우저에서 Love Around 열기",
+    "open": "브라우저에서 Love Around 열기",
+    "gone_title": "더 이상 쓸 수 없는 링크예요",
+    "gone_text": "전에 연 적이 있다면 괜찮아요. 메일 인증이 끝났어요.",
+    "gone_note": "Love Around에서 메일 인증을 요청하면 새 메일을 보내 주세요.",
+    "gone_reset": "새 메일을 요청해 주세요. 로그인할 때 ‘비밀번호를 잊으셨나요?’를 누르면 돼요.",
+    "off_title": "연결 없음",
+    "off_text": "인터넷을 확인하면 다시 시도할게요.",
+    "retry": "다시 시도",
+    "fail_title": "잘 안 됐어요",
+    "fail_text": "잠시 후 다시 시도해 주세요.",
+    "pass_title": "새 비밀번호",
+    "pass_for": "{email}",
+    "pass_label": "새 비밀번호",
+    "pass_save": "비밀번호 저장",
+    "pass_saving": "저장 중…",
+    "show": "비밀번호 보기",
+    "hide": "비밀번호 숨기기",
+    "saved_title": "비밀번호를 저장했어요",
+    "saved_text": "Love Around로 돌아가 새 비밀번호로 로그인해 주세요."
   }
 }

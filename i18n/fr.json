@@ -293,5 +293,33 @@
     "verify_spam": "Pas d’e-mail ? Jette un œil dans les spams.",
     "verify_out": "Mauvaise adresse ? Se déconnecter",
     "verify_later": "Plus tard"
+  },
+  "email": {
+    "title": "E-mail — lovearound",
+    "wait_title": "Une seconde…",
+    "wait_text": "On confirme ton adresse e-mail.",
+    "done_title": "Adresse confirmée",
+    "done_text": "Retourne là où tu crées ton compte.",
+    "done_note": "Voilà comment l’écran s’illumine quand quelqu’un pense à toi.",
+    "or_open": "Ou ouvre Love Around dans le navigateur",
+    "open": "Ouvrir Love Around dans le navigateur",
+    "gone_title": "Ce lien ne fonctionne plus",
+    "gone_text": "S’il a déjà été ouvert, tout va bien : ton adresse est confirmée.",
+    "gone_note": "Si Love Around te demande de confirmer ton adresse, renvoie-toi un e-mail.",
+    "gone_reset": "Demande un nouvel e-mail : en te connectant, appuie sur « Mot de passe oublié ? ».",
+    "off_title": "Pas de connexion",
+    "off_text": "Vérifie ton internet et on réessaie.",
+    "retry": "Réessayer",
+    "fail_title": "Ça n’a pas marché",
+    "fail_text": "Réessaie un peu plus tard.",
+    "pass_title": "Nouveau mot de passe",
+    "pass_for": "Pour {email}",
+    "pass_label": "Nouveau mot de passe",
+    "pass_save": "Enregistrer",
+    "pass_saving": "Enregistrement…",
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe",
+    "saved_title": "Mot de passe enregistré",
+    "saved_text": "Retourne dans Love Around et connecte-toi avec ton nouveau mot de passe."
   }
 }

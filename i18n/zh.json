@@ -293,5 +293,33 @@
     "verify_spam": "没收到？看看垃圾邮件。",
     "verify_out": "邮箱不对？退出登录",
     "verify_later": "稍后"
+  },
+  "email": {
+    "title": "邮箱 — lovearound",
+    "wait_title": "稍等一下…",
+    "wait_text": "正在确认你的邮箱。",
+    "done_title": "邮箱已确认",
+    "done_text": "回到你创建账户的地方吧。",
+    "done_note": "有人想你时，屏幕就会这样亮起来。",
+    "or_open": "或在浏览器中打开 Love Around",
+    "open": "在浏览器中打开 Love Around",
+    "gone_title": "这个链接已失效",
+    "gone_text": "如果之前打开过，就没问题：邮箱已经确认了。",
+    "gone_note": "如果 Love Around 还要你确认邮箱，就给自己再发一封邮件。",
+    "gone_reset": "请重新获取邮件：登录时点“忘记密码？”。",
+    "off_title": "没有网络",
+    "off_text": "检查一下网络，我们再试一次。",
+    "retry": "再试一次",
+    "fail_title": "没有成功",
+    "fail_text": "请稍后再试。",
+    "pass_title": "新密码",
+    "pass_for": "{email}",
+    "pass_label": "新密码",
+    "pass_save": "保存密码",
+    "pass_saving": "正在保存…",
+    "show": "显示密码",
+    "hide": "隐藏密码",
+    "saved_title": "密码已保存",
+    "saved_text": "回到 Love Around，用新密码登录吧。"
   }
 }

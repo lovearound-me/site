@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<!-- lovearound.web.app and lovearound.firebaseapp.com serve this same site: send them to the real address. -->
+<script>if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)) location.replace('https://lovearound.me' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{email.title}}</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/heart.svg">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!--
+  Where the links in Firebase's emails lead: /email?mode=…&oobCode=…&lang=….
+  Firebase has one address for all its emails (the "action URL" of its email
+  templates), so this page answers for every one of them:
+
+    verifyEmail     confirms the address at once, with nothing to press;
+    resetPassword   asks for a new password («Забыли пароль?»);
+    anything else   (an address changed back, say) goes on to Firebase's own
+                    page, which this site serves too, at /__/auth/action.
+
+  The two calls are made straight to Firebase's REST API: no SDK to load, and
+  the person waits for one request. The code in the link works once, and
+  Firebase answers the same for a used and an unknown one. So a link that
+  worked is remembered in this browser: a phone that reloads the tab shows
+  «Почта подтверждена» (or «Пароль сохранён») again and not «Ссылка уже не
+  действует». A link used
+  elsewhere (a mail scanner opens links too) says that all is well if it was
+  opened before.
+
+  The edges of the page light up as the apps' screens do (.glow in style.css).
+-->
+<div class="glow" data-state="wait" id="page">
+  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9C1.4 8.6 3.6 5 7.2 5c2.1 0 3.5 1.1 4.8 2.9C13.3 6.1 14.7 5 16.8 5c3.6 0 5.8 3.6 4.5 7-1.8 4.4-9.3 9-9.3 9z"/></svg>lovearound</a>
+  <main aria-live="polite">
+    <svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9C1.4 8.6 3.6 5 7.2 5c2.1 0 3.5 1.1 4.8 2.9C13.3 6.1 14.7 5 16.8 5c3.6 0 5.8 3.6 4.5 7-1.8 4.4-9.3 9-9.3 9z"/></svg>
+    <h1 id="title"></h1>
+    <p class="lead" id="text"></p>
+    <form class="signin-form" id="form" novalidate hidden>
+      <input id="email" type="email" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+      <label for="password" data-t="pass_label"></label>
+      <div class="secret">
+        <input id="password" type="password" autocomplete="new-password" aria-describedby="rule">
+        <button id="eye" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="cut" d="M4 4l16 16"/></svg></button>
+      </div>
+      <p class="rule" id="rule" role="status"></p>
+      <button class="btn" id="save" type="submit" data-t="pass_save"></button>
+    </form>
+    <button class="btn" id="retry" type="button" data-t="retry" hidden></button>
+    <a class="open" id="open" href="https://app.lovearound.me/" hidden></a>
+  </main>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="/lang.js"></script>
+<script type="module">
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode') || '';
+  const code = params.get('oobCode') || '';
+  // The email's language is the app's: it goes before the browser's.
+  const T = lovearoundLang.apply({{@strings}}, params.get('lang'));
+  const $ = (id) => document.getElementById(id);
+
+  const KEY = 'AIzaSyBZJfln_KXsxRxo3fvVaV1ePmiVUIn5YXY';
+  const PATIENCE = 20 * 1000;
+  // Shorter than this, «Секунду…» would only blink.
+  const AT_LEAST = 600;
+
+  // Firebase's answer, or an Error whose `code` is its word for what is wrong
+  // ('offline' when there was no answer at all).
+  async function ask(method, body) {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), PATIENCE);
+    let answer, data;
+    try {
+      answer = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:' + method + '?key=' + KEY, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: stop.signal,
+      });
+      data = await answer.json();
+    } catch (e) {
+      throw Object.assign(new Error('no answer'), { code: answer ? 'answer' : 'offline' });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (answer.ok) return data;
+    // "WEAK_PASSWORD : Password should be at least 6 characters"
+    const word = String(data && data.error && data.error.message || '').split(/[\s:]/)[0];
+    throw Object.assign(new Error(word), { code: word });
+  }
+
+  // ---- what the page shows ----
+  // `address` goes in as text, never as markup: it came from outside.
+  function show(state, { title, text, address, open, foot, form, retry }) {
+    const [before, after = ''] = (text || '').split('{email}');
+    const bold = document.createElement('b');
+    bold.textContent = address || '';
+    $('page').dataset.state = state;
+    $('title').textContent = title;
+    $('text').replaceChildren(before, ...(address ? [bold, after] : []));
+    $('open').textContent = open || '';
+    $('open').hidden = !open;
+    $('foot').textContent = foot || '';
+    $('form').hidden = !form;
+    $('retry').hidden = !retry;
+  }
+  const waiting = () => show('wait', { title: T.wait_title, text: mode === 'verifyEmail' ? T.wait_text : '' });
+  const confirmed = () => show('done', { title: T.done_title, text: T.done_text, open: T.or_open, foot: T.done_note });
+  const saved = () => show('done', { title: T.saved_title, text: T.saved_text, open: T.or_open });
+  const gone = () => show('gone', mode === 'verifyEmail'
+    ? { title: T.gone_title, text: T.gone_text, open: T.open, foot: T.gone_note }
+    : { title: T.gone_title, text: T.gone_reset, open: T.open });
+  function failed(e) {
+    switch (e.code) {
+      case 'INVALID_OOB_CODE': case 'EXPIRED_OOB_CODE': case 'MISSING_OOB_CODE':
+      case 'USER_NOT_FOUND': case 'EMAIL_NOT_FOUND': return gone();
+      case 'USER_DISABLED': return show('off', { title: T.fail_title, text: T.disabled });
+      case 'offline': return show('off', { title: T.off_title, text: T.off_text, retry: true });
+      default: return show('off', { title: T.fail_title, text: T.fail_text, retry: true });
+    }
+  }
+
+  // The last link that worked here, by its code, which is of no use any more.
+  const USED = 'lovearound.emailLink';
+  const worked = () => { try { return localStorage.getItem(USED) === code; } catch (e) { return false; } };
+  const remember = () => { try { localStorage.setItem(USED, code); } catch (e) {} };
+
+  let busy = false, asked = '';
+  async function start() {
+    if (busy) return;
+    if (worked()) return mode === 'verifyEmail' ? confirmed() : saved();
+    busy = true;
+    waiting();
+    const since = Date.now();
+    let next;
+    try {
+      if (mode === 'verifyEmail') {
+        await ask('update', { oobCode: code });
+        remember();
+        next = confirmed;
+      } else {
+        // Only asks whose link it is; the code still works after this.
+        asked = (await ask('resetPassword', { oobCode: code })).email || '';
+        next = askPassword;
+      }
+    } catch (e) {
+      next = () => failed(e);
+    }
+    setTimeout(() => { busy = false; next(); }, Math.max(0, since + AT_LEAST - Date.now()));
+  }
+  $('retry').addEventListener('click', start);
+  window.addEventListener('online', () => { if (!$('retry').hidden) start(); });
+
+  // ---- a new password ----
+  const rule = (text, wrong) => {
+    $('rule').textContent = text;
+    $('rule').classList.toggle('wrong', !!wrong);
+    $('password').setAttribute('aria-invalid', String(!!wrong));
+  };
+  function askPassword() {
+    show('pass', { title: T.pass_title, text: T.pass_for, address: asked, form: true });
+    $('email').value = asked; // for the password manager
+    rule(T.password_hint);
+    $('password').focus();
+  }
+  const reveal = (on) => {
+    $('password').type = on ? 'text' : 'password';
+    $('eye').setAttribute('aria-pressed', String(on));
+    $('eye').setAttribute('aria-label', on ? T.hide : T.show);
+  };
+  reveal(false);
+  $('eye').addEventListener('click', () => reveal($('password').type === 'password'));
+  $('password').addEventListener('input', () => rule(T.password_hint));
+  $('form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if ($('save').disabled) return;
+    const password = $('password').value;
+    if (password.length < 8) { rule(T.short_password, true); return $('password').focus(); }
+    reveal(false);
+    $('save').disabled = true;
+    $('save').textContent = T.pass_saving;
+    try {
+      await ask('resetPassword', { oobCode: code, newPassword: password });
+      remember();
+      $('password').value = '';
+      saved();
+    } catch (e) {
+      // What was typed stays, unless the link itself is no good any more.
+      if (e.code === 'offline') rule(T.offline, true);
+      else if (/PASSWORD/.test(e.code)) rule(T.weak_password, true);
+      else if (/OOB_CODE|NOT_FOUND|DISABLED/.test(e.code)) failed(e);
+      else rule(T.fail_text, true);
+    } finally {
+      $('save').disabled = false;
+      $('save').textContent = T.pass_save;
+    }
+  });
+
+  if (!mode || !code) location.replace('/');
+  else if (mode !== 'verifyEmail' && mode !== 'resetPassword') location.replace('/__/auth/action' + location.search);
+  else start();
+</script>
+</body>
+</html>

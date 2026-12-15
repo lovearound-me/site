@@ -293,5 +293,33 @@
     "verify_spam": "Keine E-Mail? Schau auch im Spam-Ordner nach.",
     "verify_out": "Falsche Adresse? Abmelden",
     "verify_later": "Später"
+  },
+  "email": {
+    "title": "E-Mail — lovearound",
+    "wait_title": "Einen Moment…",
+    "wait_text": "Wir bestätigen deine E-Mail-Adresse.",
+    "done_title": "E-Mail-Adresse bestätigt",
+    "done_text": "Geh dorthin zurück, wo du dein Konto erstellst.",
+    "done_note": "So leuchtet der Bildschirm, wenn jemand an dich denkt.",
+    "or_open": "Oder öffne Love Around im Browser",
+    "open": "Love Around im Browser öffnen",
+    "gone_title": "Der Link gilt nicht mehr",
+    "gone_text": "Wenn er schon einmal geöffnet wurde, ist alles gut: Deine Adresse ist bestätigt.",
+    "gone_note": "Falls Love Around dich um die Bestätigung bittet, schick dir eine neue E-Mail.",
+    "gone_reset": "Fordere eine neue E-Mail an: Drück beim Anmelden auf „Passwort vergessen?“.",
+    "off_title": "Keine Verbindung",
+    "off_text": "Prüf dein Internet, dann versuchen wir es noch einmal.",
+    "retry": "Noch einmal versuchen",
+    "fail_title": "Das hat nicht geklappt",
+    "fail_text": "Versuch es etwas später noch einmal.",
+    "pass_title": "Neues Passwort",
+    "pass_for": "Für {email}",
+    "pass_label": "Neues Passwort",
+    "pass_save": "Passwort speichern",
+    "pass_saving": "Wird gespeichert…",
+    "show": "Passwort anzeigen",
+    "hide": "Passwort verbergen",
+    "saved_title": "Passwort gespeichert",
+    "saved_text": "Geh zurück zu Love Around und melde dich mit dem neuen Passwort an."
   }
 }

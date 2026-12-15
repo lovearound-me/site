@@ -293,5 +293,33 @@
     "verify_spam": "Não chegou? Dê uma olhada no spam.",
     "verify_out": "E-mail errado? Sair",
     "verify_later": "Mais tarde"
+  },
+  "email": {
+    "title": "E-mail — lovearound",
+    "wait_title": "Um segundo…",
+    "wait_text": "Estamos confirmando seu e-mail.",
+    "done_title": "E-mail confirmado",
+    "done_text": "Volte para onde você está criando sua conta.",
+    "done_note": "É assim que a tela brilha quando alguém pensa em você.",
+    "or_open": "Ou abra o Love Around no navegador",
+    "open": "Abrir o Love Around no navegador",
+    "gone_title": "Este link não funciona mais",
+    "gone_text": "Se ele já foi aberto antes, está tudo bem: seu e-mail está confirmado.",
+    "gone_note": "Se o Love Around pedir para confirmar o e-mail, envie uma nova mensagem para você.",
+    "gone_reset": "Peça um novo e-mail: ao entrar, toque em “Esqueceu a senha?”.",
+    "off_title": "Sem conexão",
+    "off_text": "Confira sua internet e tentamos de novo.",
+    "retry": "Tentar de novo",
+    "fail_title": "Não deu certo",
+    "fail_text": "Tente de novo um pouco mais tarde.",
+    "pass_title": "Nova senha",
+    "pass_for": "Para {email}",
+    "pass_label": "Nova senha",
+    "pass_save": "Salvar senha",
+    "pass_saving": "Salvando…",
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha",
+    "saved_title": "Senha salva",
+    "saved_text": "Volte ao Love Around e entre com a nova senha."
   }
 }

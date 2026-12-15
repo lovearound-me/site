@@ -293,5 +293,33 @@
     "verify_spam": "Niente email? Dai un’occhiata nello spam.",
     "verify_out": "Indirizzo sbagliato? Esci",
     "verify_later": "Più tardi"
+  },
+  "email": {
+    "title": "Email — lovearound",
+    "wait_title": "Un secondo…",
+    "wait_text": "Stiamo confermando la tua email.",
+    "done_title": "Email confermata",
+    "done_text": "Torna dove stai creando il tuo account.",
+    "done_note": "Lo schermo si illumina così quando qualcuno ti pensa.",
+    "or_open": "Oppure apri Love Around nel browser",
+    "open": "Apri Love Around nel browser",
+    "gone_title": "Questo link non è più valido",
+    "gone_text": "Se è già stato aperto, va tutto bene: la tua email è confermata.",
+    "gone_note": "Se Love Around ti chiede di confermare l’email, inviatene una nuova.",
+    "gone_reset": "Chiedi una nuova email: quando accedi, premi «Password dimenticata?».",
+    "off_title": "Nessuna connessione",
+    "off_text": "Controlla internet e riproviamo.",
+    "retry": "Riprova",
+    "fail_title": "Non ha funzionato",
+    "fail_text": "Riprova un po’ più tardi.",
+    "pass_title": "Nuova password",
+    "pass_for": "Per {email}",
+    "pass_label": "Nuova password",
+    "pass_save": "Salva la password",
+    "pass_saving": "Salvataggio…",
+    "show": "Mostra la password",
+    "hide": "Nascondi la password",
+    "saved_title": "Password salvata",
+    "saved_text": "Torna su Love Around e accedi con la nuova password."
   }
 }
