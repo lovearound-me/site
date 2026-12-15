@@ -26,7 +26,7 @@ same keys, and every key must be used: the build stops otherwise.
                         dictionary and /lang.js picks one in the browser.
                         /login/devices (a device's code) is a redirect to the
                         web app (firebase.json).
-  src/email/...       → public/email/index.html, where the links in Firebase's
+  src/confirm/email/  → public/confirm/email/index.html, where the links in Firebase's
                         emails lead (confirm the address, a new password):
                         one page for all languages too.
 
@@ -56,7 +56,7 @@ LOCALES = {"es": "es_ES", "en": "en_US", "pt": "pt_BR", "de": "de_DE", "fr": "fr
            "ko": "ko_KR", "zh": "zh_CN"}
 
 # Sections that belong to the client-side pages, and the page each one is for.
-CLIENT_PAGES = {"signin": "signin/index.html", "email": "email/index.html"}
+CLIENT_PAGES = {"signin": "signin/index.html", "email": "confirm/email/index.html"}
 # Texts a client-side page takes from another section, so they are written once.
 CLIENT_BORROWS = {"email": ["signin.password_hint", "signin.short_password", "signin.weak_password",
                             "signin.offline", "signin.disabled"]}
@@ -68,7 +68,7 @@ INVITE, INVITE_DEFAULT = "i/index.html", "en"
 
 
 # Everything build.py writes, removed first so a dropped language leaves nothing.
-GENERATED = ["index.html", "localized", "i", "signin", "login", "email", *LANGS]
+GENERATED = ["index.html", "localized", "i", "signin", "login", "confirm", *LANGS]
 
 PLACEHOLDER = re.compile(r"\{\{\s*([@\w.]+)\s*\}\}")
 PARTIAL = re.compile(r"\{\{>\s*([\w.-]+)\s*\}\}")

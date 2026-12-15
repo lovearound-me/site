@@ -1,5 +1,5 @@
 // Language for the pages that serve every language at one address (/i/…,
-// /login, /email). Chooses the way Firebase Hosting does for "/": the
+// /login, /confirm/email). Chooses the way Firebase Hosting does for "/": the
 // firebase-language-override cookie set by the site's language menu first,
 // then the browser's languages; the first of the page's languages otherwise.
 // A page whose link names a language passes it to apply(), and it goes first.
