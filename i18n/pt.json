@@ -97,7 +97,7 @@
   },
   "devices": {
     "diy": "Não quer esperar? Monte seu próprio dispositivo",
-    "diy_text": "lovearound é uma plataforma aberta: a API é documentada, o código dos apps é aberto e qualquer pessoa pode criar seu próprio dispositivo ou app para o Love ID. Um abajur, uma pelúcia ou uma telinha com ESP32 que responde ao seu Love ID. Um guia passo a passo — dos primeiros fios ao primeiro sinal.",
+    "diy_text": "lovearound é uma plataforma aberta: a API é documentada, o código dos apps é aberto e qualquer pessoa pode criar seu próprio dispositivo ou app para o Love ID. Um abajur, uma pelúcia ou uma telinha com ESP32 que responde ao seu Love ID.",
     "diy_go": "Como montar →"
   },
   "moments": {

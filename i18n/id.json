@@ -97,7 +97,7 @@
   },
   "devices": {
     "diy": "Tak mau menunggu? Rakit perangkatmu sendiri",
-    "diy_text": "lovearound adalah platform terbuka: API-nya terdokumentasi, kode aplikasinya terbuka, dan siapa pun bisa membuat perangkat atau aplikasi sendiri untuk Love ID. Lampu, boneka, atau layar kecil dengan ESP32 yang menanggapi Love ID-mu. Panduan langkah demi langkah — dari kabel pertama hingga sinyal pertama.",
+    "diy_text": "lovearound adalah platform terbuka: API-nya terdokumentasi, kode aplikasinya terbuka, dan siapa pun bisa membuat perangkat atau aplikasi sendiri untuk Love ID. Lampu, boneka, atau layar kecil dengan ESP32 yang menanggapi Love ID-mu.",
     "diy_go": "Cara merakitnya →"
   },
   "moments": {

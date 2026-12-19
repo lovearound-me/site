@@ -23,7 +23,6 @@
       <a class="nl" href="/docs/rest">REST</a>
       <a class="nl" href="/docs/ws">WebSocket</a>
       <a class="nl" href="/docs/devices" aria-current="page">Devices</a>
-      <a class="nl" href="/docs/esp32">ESP32</a>
       <a class="btn sm" href="/#w-get">Download</a>
     </nav>
   </div>
@@ -88,9 +87,9 @@
             <li><a href="#compat">Compatibility</a></li>
             <li><a href="#errors">Errors and limits</a></li>
             <li><a href="#privacy">Privacy rules for makers</a></li>
+            <li><a href="#token-only">Token only</a></li>
           </ul>
         </li>
-        <li><a href="/docs/esp32">ESP32 toy</a></li>
       </ul>
     </nav>
   </aside>
@@ -503,7 +502,18 @@
       <li><b>No sender, ever.</b> Don’t try to tell hearts apart by who sent them: nothing in a signal says it, and the platform will never add it.</li>
     </ul>
 
-    <div class="next"><a href="/docs/ws">← WebSocket</a><a href="/docs/esp32">ESP32 toy →</a></div>
+    <h2 id="token-only">Token only</h2>
+    <p>A device that connects to the internet on its own can skip the device protocol. Create it in <b>Settings → Devices</b> and put its token in the firmware. To send to a contact, enable <b>Sends hearts</b> and get the contact’s ID from <a href="/docs/rest#get-contacts"><code>GET /v1/contacts</code></a>. Listen on <a href="/docs/ws#ws-stream"><code>/v1/stream</code></a> and send with <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>. All behavior lives in the firmware. The app builds its settings card from <a href="#about"><code>about</code></a>, so without it there’s no settings card.</p>
+    <pre><code>wscat -H "Authorization: Bearer $TOKEN" \
+  -c wss://api.lovearound.me/v1/stream
+
+curl https://api.lovearound.me/v1/events \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"signal","to":{"contact":"CONTACT_ID"}}'</code></pre>
+    <p>Keep the token secret and <a href="/docs/rest#post-device-token">issue a new one</a> if it leaks. Treat <a href="#errors"><code>401</code></a> as a disconnected device. Toys that connect only over Bluetooth get no token. See <a href="#ble">Bluetooth-only toys</a>.</p>
+
+    <div class="next"><a href="/docs/ws">← WebSocket</a><a href="/docs">Overview →</a></div>
   </article>
 </main>
 </div>

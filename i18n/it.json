@@ -97,7 +97,7 @@
   },
   "devices": {
     "diy": "Non vuoi aspettare? Costruisci il tuo dispositivo",
-    "diy_text": "lovearound è una piattaforma aperta: l’API è documentata, il codice delle app è aperto e chiunque può creare il proprio dispositivo o la propria app per Love ID. Una lampada, un peluche o un piccolo schermo con un ESP32 che risponde al tuo Love ID. Una guida passo passo — dai primi fili al primo segnale.",
+    "diy_text": "lovearound è una piattaforma aperta: l’API è documentata, il codice delle app è aperto e chiunque può creare il proprio dispositivo o la propria app per Love ID. Una lampada, un peluche o un piccolo schermo con un ESP32 che risponde al tuo Love ID.",
     "diy_go": "Come costruirlo →"
   },
   "moments": {

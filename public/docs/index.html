@@ -6,7 +6,7 @@
 <script>if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)) location.replace('https://lovearound.me' + location.pathname + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs — lovearound</title>
-<meta name="description" content="How lovearound works: signals, contacts, devices, the REST API, WebSocket and your own ESP32 device.">
+<meta name="description" content="How lovearound works: signals, contacts, devices, the REST API, WebSocket and the device protocol.">
 <link rel="icon" href="/heart.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,6 @@
       <a class="nl" href="/docs/rest">REST</a>
       <a class="nl" href="/docs/ws">WebSocket</a>
       <a class="nl" href="/docs/devices">Devices</a>
-      <a class="nl" href="/docs/esp32">ESP32</a>
       <a class="btn sm" href="/#w-get">Download</a>
     </nav>
   </div>
@@ -48,7 +47,6 @@
         <li><a href="/docs/rest">REST API</a></li>
         <li><a href="/docs/ws">WebSocket</a></li>
         <li><a href="/docs/devices">Device protocol</a></li>
-        <li><a href="/docs/esp32">ESP32 toy</a></li>
       </ul>
     </nav>
   </aside>
@@ -145,11 +143,10 @@
     </ul>
 
     <h2 id="next">Where next</h2>
-    <div class="cards four">
+    <div class="cards">
       <a href="/docs/rest"><b>REST API</b><span>Every request: signals, contacts, devices, the account. Status codes and limits.</span><em>Open →</em></a>
       <a href="/docs/ws"><b>WebSocket</b><span>The event stream: connecting, messages, reconnecting, examples in Node and Python.</span><em>Open →</em></a>
-      <a href="/docs/devices"><b>Device protocol</b><span>For makers: parts and their settings, setup over Bluetooth, Bluetooth-only toys, privacy rules.</span><em>Open →</em></a>
-      <a href="/docs/esp32"><b>ESP32 toy</b><span>Glows when someone thinks of you and sends a heart at the press of a button. Wiring and sketch.</span><em>Build it →</em></a>
+      <a href="/docs/devices"><b>Device protocol</b><span>For makers: parts and their settings, setup over Bluetooth, Bluetooth-only toys, privacy rules and token-only devices.</span><em>Open →</em></a>
     </div>
     <p>The lovearound apps for <a href="https://github.com/lovearound-me/mac" target="_blank" rel="noopener">macOS</a>, <a href="https://github.com/lovearound-me/windows" target="_blank" rel="noopener">Windows</a> and <a href="https://github.com/lovearound-me/linux" target="_blank" rel="noopener">Linux</a> and the <a href="https://github.com/lovearound-me/web" target="_blank" rel="noopener">web app</a> are open source and talk to the server through this same API. Their code is on <a href="https://github.com/lovearound-me" target="_blank" rel="noopener">GitHub</a>.</p>
   </article>

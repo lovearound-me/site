@@ -97,7 +97,7 @@
   },
   "devices": {
     "diy": "Beklemek istemiyor musun? Kendi cihazını yap",
-    "diy_text": "lovearound açık bir platform: API belgelenmiş, uygulamaların kodu açık ve herkes Love ID için kendi cihazını ya da uygulamasını yapabilir. Love ID’ne karşılık veren ESP32’li bir lamba ya da küçük ekran. İlk kablolardan ilk sinyale adım adım bir rehber.",
+    "diy_text": "lovearound açık bir platform: API belgelenmiş, uygulamaların kodu açık ve herkes Love ID için kendi cihazını ya da uygulamasını yapabilir. Love ID’ne karşılık veren ESP32’li bir lamba ya da küçük ekran.",
     "diy_go": "Nasıl yapılır →"
   },
   "moments": {

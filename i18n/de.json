@@ -97,7 +97,7 @@
   },
   "devices": {
     "diy": "Keine Lust zu warten? Bau dein eigenes Gerät",
-    "diy_text": "lovearound ist eine offene Plattform: Die API ist dokumentiert, der Code der Apps ist offen, und jeder kann ein eigenes Gerät oder eine eigene App für die Love ID bauen. Eine Lampe, ein Kuscheltier oder ein kleiner Bildschirm mit einem ESP32, der auf deine Love ID reagiert. Eine Schritt-für-Schritt-Anleitung — von den ersten Kabeln bis zum ersten Signal.",
+    "diy_text": "lovearound ist eine offene Plattform: Die API ist dokumentiert, der Code der Apps ist offen, und jeder kann ein eigenes Gerät oder eine eigene App für die Love ID bauen. Eine Lampe, ein Kuscheltier oder ein kleiner Bildschirm mit einem ESP32, der auf deine Love ID reagiert.",
     "diy_go": "So baust du es →"
   },
   "moments": {
