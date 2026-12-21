@@ -148,7 +148,8 @@
         <tr><td><code>parts[].settings</code></td><td>string[]</td><td>The settings this part really has, from its kind’s list. List only what you have: the apps show only these</td></tr>
         <tr><td><code>parts[].effects</code>, <code>parts[].melodies</code></td><td>string[]</td><td>The device’s own list for <code>effect</code> and <code>melody</code>, 16 names at most. Names from the catalog get a translated label in the apps; any other name <code>[a-z0-9_]{1,24}</code> passes and is shown as it is; a name that doesn’t fit is dropped. Without its list, <code>effect</code> or <code>melody</code> is no setting</td></tr>
         <tr><td><code>parts[].leds</code></td><td>int</td><td>A light’s LED count, for the card. Optional</td></tr>
-        <tr><td><code>parts[].default</code></td><td>object</td><td>This part’s defaults where they differ from the platform’s. A default that fails the checks is dropped; a button’s can’t name a contact</td></tr>
+        <tr><td><code>parts[].targets</code></td><td>string[]</td><td>Optional on each button. Include <code>"favorites"</code> to offer <a href="#favorites">cycling through favorites</a> for its gestures. Apps see supported targets in <code>about</code>. Unknown entries are ignored.</td></tr>
+        <tr><td><code>parts[].default</code></td><td>object</td><td>This part’s defaults where they differ from the platform’s. A default that fails the checks is dropped; a button’s can’t name a contact or turn on cycling through favorites</td></tr>
       </tbody>
     </table></div>
     <ul>
@@ -240,12 +241,13 @@
     <p>It comes only to a device that has sent its <code>about</code>: as the answer to <a href="#put-about"><code>PUT about</code></a>, on the stream right after <code>ready</code> and after every change (values, name, capabilities, time zone, a button’s contact deleted), and in <a href="#get-self"><code>GET /v1/devices/self</code></a>. Always the whole thing. Apply it, keep it across reboots, then report the <code>rev</code> you applied (<a href="#rev">below</a>). Skip a setting or a part you don’t know.</p>
 
     <h3 id="targets">Button targets</h3>
-    <p>A button’s target is written the way a signal writes <code>to</code>, so the firmware pastes it straight into <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>:</p>
+    <p>Only <code>contact</code> and <code>anyone</code> go directly into a signal’s <code>to</code> in <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>:</p>
     <div class="tbl"><table>
       <thead><tr><th>Value</th><th>The press</th></tr></thead>
       <tbody>
         <tr><td><code>{ "contact": "DXEjjB91rJYQvgaGGdsx" }</code></td><td>Sends a heart to this person. Only for a device with <code>send</code>, and only someone in its <a href="#get-contacts"><code>book</code></a> (else <code>400</code> <code>no_send</code> or <code>bad_value</code>)</td></tr>
         <tr><td><code>{ "anyone": true }</code></td><td>Sends a heart to someone out there</td></tr>
+        <tr><td><code>{ "favorites": true }</code></td><td>The board <a href="#favorites">cycles through favorites</a>. Requires <code>send</code> and <code>"targets":["favorites"]</code> on this button. Otherwise the server rejects the choice. If the button keeps the gesture but drops support for cycling, the server saves <code>null</code> to silence the gesture even with an <code>anyone</code> default. A later PATCH with <code>null</code> (including choosing “Nothing” again) restores the default. Removing the button or gesture from <code>about</code> also discards the saved value, so the default applies if it returns.</td></tr>
         <tr><td><code>null</code></td><td>Does nothing. The default</td></tr>
       </tbody>
     </table></div>
@@ -276,7 +278,7 @@
     <p>A change like <a href="/docs/rest#patch-device"><code>PATCH /v1/devices/{id}</code></a>, within what the device asked for when it was set up; it may also set its own <code>tz</code> (an IANA name, else <code>400</code> <code>bad_tz</code>; <code>null</code> for none). <code>book</code> is refused with <code>403</code> <code>not_allowed</code>: a device can’t widen whom it sees.</p>
 
     <div class="ep" id="get-contacts"><span class="m get">GET</span><code>/v1/contacts</code><span class="who dev">device, send permission</span></div>
-    <p>As <a href="/docs/rest#get-contacts">before</a>, with two changes for a device: each contact also has <code>rgb</code>, its color as <code>#RRGGBB</code>, so firmware needs no table of the 12; and the list has only the people the device’s <code>book</code> allows: everyone, close people, or the ones the owner picked. A device set up over Bluetooth starts with close people. Older devices see everyone. The book only filters this list: <code>POST /v1/events</code> doesn’t check it. When the book changes, a device that may send gets <code>{"type":"sync","what":"contacts"}</code>.</p>
+    <p>As <a href="/docs/rest#get-contacts">before</a>, with two changes for a device: each contact with an assigned color also has <code>rgb</code>, its color as <code>#RRGGBB</code>, so firmware needs no table of the 12; and the list has only the people the device’s <code>book</code> allows: everyone, close people, or the ones the owner picked. A device set up over Bluetooth starts with close people. Older devices see everyone. The book only filters this list: <code>POST /v1/events</code> doesn’t check it. When the book changes, a device that may send gets <code>{"type":"sync","what":"contacts"}</code>.</p>
 
     <h3 id="stream">On the stream</h3>
     <ul>
@@ -373,12 +375,23 @@
         <tr><td><code>preview</code></td><td>phone&nbsp;→&nbsp;toy</td><td><b>Try it</b></td></tr>
         <tr><td><code>press</code></td><td>toy&nbsp;→&nbsp;phone</td><td><code>{ "type": "press", "part": "btn", "gesture": "press" }</code>; <code>gesture</code> is <code>press</code>, <code>long_press</code> or <code>double_press</code></td></tr>
         <tr><td><code>forget</code></td><td>phone&nbsp;→&nbsp;toy</td><td>Removed in the app: erase the account and the values, keep the bond and the address, see <a href="#bonding">below</a></td></tr>
-        <tr><td><code>contacts</code></td><td>phone&nbsp;→&nbsp;toy</td><td>For a toy with <code>send</code> and a screen: <code>{ "type": "contacts", "contacts": [ { "id", "label", "close", "rgb": "#RRGGBB" } ] }</code>. The people the device’s <code>book</code> shows, as <code>GET /v1/contacts</code> gives them to a device; at most 40, labels cut to 24 characters. Sent when the list changes</td></tr>
-        <tr><td><code>signal</code></td><td>toy&nbsp;→&nbsp;phone</td><td>A heart picked on the toy’s screen: <code>{ "type": "signal", "to": { "contact": "…" } }</code> or <code>"to": { "anyone": true }</code>. The phone sends it as <code>POST /v1/events</code></td></tr>
+        <tr><td><code>contacts</code></td><td>phone&nbsp;→&nbsp;toy</td><td>For a toy with <code>send</code> and either a screen or a button advertising <code>favorites</code>: <code>{ "type": "contacts", "contacts": [ { "id", "label", "close", "rgb": "#RRGGBB" } ] }</code>. The phone filters by <code>book</code> and puts favorites first, keeping the order within each group. It sends up to 40 whole entries in that order, stopping before the full message would exceed 4096 UTF-8 bytes. Labels are limited to 24 Unicode code points. Sent on connection and when the list changes</td></tr>
+        <tr><td><code>signal</code></td><td>toy&nbsp;→&nbsp;phone</td><td>A heart picked on the screen or with the button: <code>{ "type": "signal", "to": { "contact": "…" } }</code> or <code>"to": { "anyone": true }</code>. The phone sends it as <code>POST /v1/events</code></td></tr>
         <tr><td><code>sent</code></td><td>phone&nbsp;→&nbsp;toy</td><td>How that went: <code>{ "type": "sent", "code": 202 }</code>, the HTTP status (<code>202</code> sent, <code>429</code> the hour’s heart to anyone is spent, <code>404</code>, <code>400</code>, <code>403</code>), or <code>-1</code> with no network</td></tr>
       </tbody>
     </table></div>
     <p>Battery goes through the standard Battery Service (<code>0x180F</code>), not this one.</p>
+
+    <h3 id="favorites">Cycle through favorites without a screen</h3>
+    <p>Declare <code>"targets":["favorites"]</code> on each button that can do this. The owner chooses the mode separately for each listed gesture. The phone sends the list even before the mode is selected. A board on Wi-Fi reads <a href="#get-contacts">GET /v1/contacts</a> instead.</p>
+    <p>Keep only entries with <code>"close":true</code> in the order received. Position alone does not make someone a favorite. If none qualify, send nothing. Each press selects the next favorite, flashes their <code>rgb</code> and restarts a three-second timer on the board. If <code>rgb</code> is missing, flash the board’s default color. Never send <code>press</code> in this mode. When <code>settings</code> arrive, cancel the timer and clear the selection only if <code>rev</code> changed. For the same <code>rev</code>, keep the selection and timer running and acknowledge the revision again with <code>applied</code>. After an uninterrupted pause send one <code>signal</code> with the selected contact ID. The phone ignores <code>press</code> for this mode. Never put <code>favorites</code> in <code>to</code>.</p>
+    <p>Here the toy announces its button. After the owner picks the mode, the phone sends settings and the toy acknowledges them. The phone supplies the list. Two presses select Ana and then Lee. Bo is outside the cycle. The phone forwards the signal and returns the status.</p>
+    <pre><code>{"type":"about","proto":1,"links":["phone"],"wants":["send"],"parts":[{"kind":"button","id":"btn","settings":["press"],"targets":["favorites"]}]}
+{"type":"settings","rev":"r3f9a0c1d2e","name":"Pebble","capabilities":["send"],"tz":"UTC","utc_offset":0,"now":"2026-12-21T12:00:00Z","values":{"btn":{"press":{"favorites":true}}}}
+{"type":"applied","rev":"r3f9a0c1d2e"}
+{"type":"contacts","contacts":[{"id":"c_1","label":"Ana","close":true,"rgb":"#E86A9A"},{"id":"c_3","label":"Lee","close":true,"rgb":"#4E9BD8"},{"id":"c_2","label":"Bo","close":false,"rgb":"#F07A62"}]}
+{"type":"signal","to":{"contact":"c_3"}}
+{"type":"sent","code":202}</code></pre>
 
     <h3 id="framing">Framing</h3>
     <ul>
@@ -411,7 +424,7 @@
       <li><b>iPhone, app open:</b> then the app shows no banner, so iOS forwards nothing, and the open app writes <code>event</code> itself.</li>
       <li><b>Android:</b> the server’s push wakes our app, and it writes <code>event</code>.</li>
       <li><b>Merge:</b> a trigger that comes while a heart is showing joins it. This also covers one heart that arrives both ways.</li>
-      <li><b>The button:</b> a press wakes our app over Bluetooth, and the app sends as the <a href="#targets">button’s settings</a> say. On iPhone, not after the app was swiped away.</li>
+      <li><b>The button:</b> a press wakes our app over Bluetooth. For <a href="#favorites">favorites</a> the board sends the selected contact after the pause. For direct targets the app acts on the press. On iPhone, not after the app was swiped away.</li>
     </ul>
 
     <h3 id="ancs">ANCS rules</h3>
