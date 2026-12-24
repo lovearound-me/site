@@ -43,6 +43,7 @@
               <ul>
                 <li><a href="#about-fields">Fields</a></li>
                 <li><a href="#catalog">Parts catalog</a></li>
+                <li><a href="#effects">Light effects</a></li>
               </ul>
             </li>
             <li class="grp"><a href="#settings">Settings</a>
@@ -121,8 +122,9 @@
   "wants": ["receive", "send"],
   "parts": [
     { "id": "ring", "kind": "light", "leds": 24,
-      "settings": ["color", "brightness", "effect", "speed", "duration", "idle"],
-      "effects": ["glow", "heartbeat", "wave", "sparkle", "rainbow"],
+      "settings": ["color", "brightness", "effect", "idle"],
+      "effects": ["glow", "heartbeat", "wave", "rainbow", "fireflies"],
+      "effect_info": { "fireflies": { "name": "Fireflies", "color": false } },
       "default": { "effect": "heartbeat", "brightness": 60 } },
     { "id": "beep", "kind": "sound",
       "settings": ["volume", "melody"],
@@ -146,7 +148,8 @@
         <tr><td><code>parts[].id</code></td><td>string</td><td><code>[a-z0-9_]{1,16}</code>, unique in the device. Defaults to <code>kind</code>, so two parts of one kind need ids of their own</td></tr>
         <tr><td><code>parts[].kind</code></td><td>string</td><td>One of the <a href="#catalog">catalog</a></td></tr>
         <tr><td><code>parts[].settings</code></td><td>string[]</td><td>The settings this part really has, from its kind’s list. List only what you have: the apps show only these</td></tr>
-        <tr><td><code>parts[].effects</code>, <code>parts[].melodies</code></td><td>string[]</td><td>The device’s own list for <code>effect</code> and <code>melody</code>, 16 names at most. Names from the catalog get a translated label in the apps; any other name <code>[a-z0-9_]{1,24}</code> passes and is shown as it is; a name that doesn’t fit is dropped. Without its list, <code>effect</code> or <code>melody</code> is no setting</td></tr>
+        <tr><td><code>parts[].effects</code>, <code>parts[].melodies</code></td><td>string[]</td><td>The device’s own list for <code>effect</code> and <code>melody</code>, 16 names at most. Names from the catalog get a translated label in the apps; any other name <code>[a-z0-9_]{1,24}</code> passes and is shown as it is, unless <code>effect_info</code> names it; a name that doesn’t fit is dropped. Without its list, <code>effect</code> or <code>melody</code> is no setting</td></tr>
+        <tr><td><code>parts[].effect_info</code></td><td>object</td><td>Optional, by effect: <code>name</code>, what the apps call an effect of your own (1–32 characters, shown as you wrote it), and <code>"color": false</code> if the effect has colors of its own, so the apps offer none to pick. <code>rainbow</code> never has one, and names of the catalog’s effects stay the apps’ own. What doesn’t fit is dropped</td></tr>
         <tr><td><code>parts[].leds</code></td><td>int</td><td>A light’s LED count, for the card. Optional</td></tr>
         <tr><td><code>parts[].targets</code></td><td>string[]</td><td>Optional on each button. Include <code>"favorites"</code> to offer <a href="#favorites">cycling through favorites</a> for its gestures. Apps see supported targets in <code>about</code>. Unknown entries are ignored.</td></tr>
         <tr><td><code>parts[].default</code></td><td>object</td><td>This part’s defaults where they differ from the platform’s. A default that fails the checks is dropped; a button’s can’t name a contact or turn on cycling through favorites</td></tr>
@@ -168,9 +171,7 @@
           <code>on</code> bool <span class="dflt">· default true</span><br>
           <code>color</code>: <code>#RRGGBB</code> (the apps offer the <a href="/docs/rest#colors">12 colors</a> and any other; stored upper-cased), or <code>random</code>: a different one each time <span class="dflt">· default <code>#E86A9A</code></span><br>
           <code>brightness</code> 1–100; the device decides what 100 is <span class="dflt">· default 60</span><br>
-          <code>effect</code> from the part’s <code>effects</code>; the catalog knows <code>glow</code> <code>pulse</code> <code>heartbeat</code> <code>breathe</code> <code>wave</code> <code>fill</code> <code>sparkle</code> <code>rainbow</code> <span class="dflt">· default the first in the list</span><br>
-          <code>speed</code> 1–100 <span class="dflt">· default 50</span><br>
-          <code>duration</code> 1–60 seconds <span class="dflt">· default 3</span><br>
+          <code>effect</code> from the part’s <code>effects</code>; the catalog knows <code>glow</code> <code>pulse</code> <code>heartbeat</code> <code>breathe</code> <code>wave</code> <code>fill</code> <code>sparkle</code> <code>rainbow</code>, and you can <a href="#effects">bring your own</a> <span class="dflt">· default the first in the list</span><br>
           <code>idle</code>: a night light between hearts, <code>"off"</code> or <code>{ "color", "brightness" }</code> <span class="dflt">· default <code>"off"</code></span><br>
           <code>auto_brightness</code> bool, for a device with a light sensor <span class="dflt">· default false</span></td></tr>
         <tr><td><code>sound</code></td><td>A buzzer, a speaker</td><td>
@@ -208,6 +209,19 @@
       <li>Two parts of one kind are fine: the row title in the app then carries the part’s <code>id</code>.</li>
     </ul>
 
+    <h3 id="effects">Light effects</h3>
+    <ul>
+      <li>Every light has <code>glow</code>: a plain light in the picked color that fades in and out. If your <code>effects</code> don’t list it, the server adds it at the end, and it is what a light shows for an effect it doesn’t know.</li>
+      <li>The owner picks an effect, its color and the brightness. How fast the effect goes and how long a heart lasts is yours to choose; about 3 seconds reads well.</li>
+      <li>Brightness works the same for every effect: it is how bright the effect is at its brightest.</li>
+      <li>For an effect of your own, put a word of your choice in <code>effects</code> and give it a name in <code>effect_info</code>. If it has colors of its own, add <code>"color": false</code>, and ignore <code>color</code> while it plays:</li>
+    </ul>
+    <pre><code>"effects": ["glow", "fireflies", "aurora"],
+"effect_info": {
+  "fireflies": { "name": "Fireflies" },
+  "aurora": { "name": "Northern lights", "color": false }
+}</code></pre>
+
     <h2 id="settings">Settings</h2>
     <h3 id="settings-msg">The <code>settings</code> message</h3>
     <p>One object carries a device’s settings everywhere: in REST responses, on the stream and over Bluetooth.</p>
@@ -221,7 +235,7 @@
   "now": "2026-11-28T10:00:00Z",
   "values": {
     "ring": { "on": true, "color": "#E86A9A", "brightness": 60, "effect": "heartbeat",
-              "speed": 50, "duration": 3, "idle": "off" },
+              "idle": "off" },
     "beep": { "on": false, "volume": 40, "melody": "short" },
     "btn":  { "press": { "anyone": true }, "long_press": { "contact": "DXEjjB91rJYQvgaGGdsx" } }
   }
@@ -457,7 +471,9 @@
     <h2 id="compat">Compatibility</h2>
     <ul>
       <li><b>Skip what you don’t know:</b> message types, fields, parts and settings in <code>values</code>. The server and the apps do the same with yours: unknown parts and settings are dropped, unknown kinds aren’t shown.</li>
-      <li>Names outside the catalog in <code>effects</code> and <code>melodies</code> pass, and the apps show them as they are.</li>
+      <li>Names outside the catalog in <code>effects</code> and <code>melodies</code> pass, and the apps show them as they are, or by the <code>name</code> in <code>effect_info</code>.</li>
+      <li>An effect your light doesn’t know: show <code>glow</code>.</li>
+      <li><code>speed</code> and <code>duration</code> of a <code>light</code> are no longer settings. If your firmware still lists them, nothing breaks: they are dropped and never sent, so keep your own timing.</li>
       <li><code>rev</code> is opaque; never compare it or parse it.</li>
       <li><code>about</code> never widens what a device may do; only setting up again does.</li>
       <li>Later, not in v1: custom settings with their own labels, a device narrowing a range (say, brightness at most 60), a device changing its own values (a knob), a code at setup, updates over the air, two accounts sharing one toy.</li>
