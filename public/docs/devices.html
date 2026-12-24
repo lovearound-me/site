@@ -291,14 +291,14 @@
     <div class="ep" id="patch-self"><span class="m patch">PATCH</span><code>/v1/devices/self</code><span class="who dev">device</span></div>
     <p>A change like <a href="/docs/rest#patch-device"><code>PATCH /v1/devices/{id}</code></a>, within what the device asked for when it was set up; it may also set its own <code>tz</code> (an IANA name, else <code>400</code> <code>bad_tz</code>; <code>null</code> for none). <code>book</code> is refused with <code>403</code> <code>not_allowed</code>: a device can’t widen whom it sees.</p>
 
-    <div class="ep" id="get-contacts"><span class="m get">GET</span><code>/v1/contacts</code><span class="who dev">device, send permission</span></div>
-    <p>As <a href="/docs/rest#get-contacts">before</a>, with two changes for a device: each contact with an assigned color also has <code>rgb</code>, its color as <code>#RRGGBB</code>, so firmware needs no table of the 12; and the list has only the people the device’s <code>book</code> allows: everyone, close people, or the ones the owner picked. A device set up over Bluetooth starts with close people. Older devices see everyone. The book only filters this list: <code>POST /v1/events</code> doesn’t check it. When the book changes, a device that may send gets <code>{"type":"sync","what":"contacts"}</code>.</p>
+    <div class="ep" id="get-contacts"><span class="m get">GET</span><code>/v1/contacts</code><span class="who dev">device</span></div>
+    <p>As <a href="/docs/rest#get-contacts">before</a>, for any device, whether it sends or not, with two changes: each contact with an assigned color also has <code>rgb</code>, its color as <code>#RRGGBB</code>, so firmware needs no table of the 12; and the list has only the people the device’s <code>book</code> allows: everyone, close people, or the ones the owner picked. A device set up over Bluetooth starts with close people. Any other device sees everyone until the owner narrows it. The book only filters this list: <code>POST /v1/events</code> doesn’t check it. When the book changes, the device gets <code>{"type":"sync","what":"contacts"}</code>.</p>
 
     <h3 id="stream">On the stream</h3>
     <ul>
       <li>After <code>ready</code>, and after every change, comes <code>{"type":"settings", …}</code>: always the whole thing. Only for a device that has sent its <code>about</code>.</li>
       <li><code>{"type":"preview"}</code> when the owner taps <b>Try it</b>.</li>
-      <li><code>{"type":"sync","what":"contacts"}</code> as before, but only to apps and to devices with <code>send</code>.</li>
+      <li><code>{"type":"sync","what":"contacts"}</code> as before, to apps and to every device.</li>
       <li>The stream also opens for a device without <code>receive</code>, with no <code>403</code>: it gets settings and <code>sync</code>, no signals, and it is never picked for a signal to anyone.</li>
       <li>A change of rights or a new token still closes the stream. A change of values doesn’t: a new <code>settings</code> comes instead.</li>
       <li>The stream stays one-way. Report <code>applied</code> and battery over REST.</li>
@@ -389,7 +389,7 @@
         <tr><td><code>preview</code></td><td>phone&nbsp;→&nbsp;toy</td><td><b>Try it</b></td></tr>
         <tr><td><code>press</code></td><td>toy&nbsp;→&nbsp;phone</td><td><code>{ "type": "press", "part": "btn", "gesture": "press" }</code>; <code>gesture</code> is <code>press</code>, <code>long_press</code> or <code>double_press</code></td></tr>
         <tr><td><code>forget</code></td><td>phone&nbsp;→&nbsp;toy</td><td>Removed in the app: erase the account and the values, keep the bond and the address, see <a href="#bonding">below</a></td></tr>
-        <tr><td><code>contacts</code></td><td>phone&nbsp;→&nbsp;toy</td><td>For a toy with <code>send</code> and either a screen or a button advertising <code>favorites</code>: <code>{ "type": "contacts", "contacts": [ { "id", "label", "close", "rgb": "#RRGGBB" } ] }</code>. The phone filters by <code>book</code> and puts favorites first, keeping the order within each group. It sends up to 40 whole entries in that order, stopping before the full message would exceed 4096 UTF-8 bytes. Labels are limited to 24 Unicode code points. Sent on connection and when the list changes</td></tr>
+        <tr><td><code>contacts</code></td><td>phone&nbsp;→&nbsp;toy</td><td>For a toy with a screen or a button advertising <code>favorites</code>, whether it sends or not: <code>{ "type": "contacts", "contacts": [ { "id", "label", "close", "rgb": "#RRGGBB" } ] }</code>. The phone filters by <code>book</code> and puts favorites first, keeping the order within each group. It sends up to 40 whole entries in that order, stopping before the full message would exceed 4096 UTF-8 bytes. Labels are limited to 24 Unicode code points. Sent on connection and when the list changes</td></tr>
         <tr><td><code>signal</code></td><td>toy&nbsp;→&nbsp;phone</td><td>A heart picked on the screen or with the button: <code>{ "type": "signal", "to": { "contact": "…" } }</code> or <code>"to": { "anyone": true }</code>. The phone sends it as <code>POST /v1/events</code></td></tr>
         <tr><td><code>sent</code></td><td>phone&nbsp;→&nbsp;toy</td><td>How that went: <code>{ "type": "sent", "code": 202 }</code>, the HTTP status (<code>202</code> sent, <code>429</code> the hour’s heart to anyone is spent, <code>404</code>, <code>400</code>, <code>403</code>), or <code>-1</code> with no network</td></tr>
       </tbody>
@@ -532,7 +532,7 @@
     </ul>
 
     <h2 id="token-only">Token only</h2>
-    <p>A device that connects to the internet on its own can skip the device protocol. Create it in <b>Settings → Devices</b> and put its token in the firmware. To send to a contact, enable <b>Sends hearts</b> and get the contact’s ID from <a href="/docs/rest#get-contacts"><code>GET /v1/contacts</code></a>. Listen on <a href="/docs/ws#ws-stream"><code>/v1/stream</code></a> and send with <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>. All behavior lives in the firmware. The app builds its settings card from <a href="#about"><code>about</code></a>, so without it there’s no settings card.</p>
+    <p>A device that connects to the internet on its own can skip the device protocol. Create it in <b>Settings → Devices</b> and put its token in the firmware. To send to a contact, enable <b>Sends hearts</b> and get the contact’s ID from <a href="/docs/rest#get-contacts"><code>GET /v1/contacts</code></a>. Listen on <a href="/docs/ws#ws-stream"><code>/v1/stream</code></a> and send with <a href="/docs/rest#post-events"><code>POST /v1/events</code></a>. All behavior lives in the firmware. The app builds the settings of lights, sounds and other parts from <a href="#about"><code>about</code></a>, so without it the device’s card has only the common ones.</p>
     <pre><code>wscat -H "Authorization: Bearer $TOKEN" \
   -c wss://api.lovearound.me/v1/stream
 

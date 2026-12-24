@@ -149,7 +149,7 @@ Authorization: Bearer dev_…</code></pre>
     <h3 id="sync"><code>sync</code></h3>
     <pre><code>{ &quot;type&quot;: &quot;sync&quot;, &quot;what&quot;: &quot;contacts&quot; }</code></pre>
     <p>The contact list changed: someone was added, renamed, recolored, moved or removed, or another account was merged into this one. If your device shows the list, reload it with <a href="/docs/rest#get-contacts"><code>GET /v1/contacts</code></a>. If it doesn’t, you can skip this message.</p>
-    <p>Only apps and devices with the <code>send</code> permission get it: one without has no list to read. The apps also get <code>{ "type": "sync", "what": "devices" }</code> when a device’s settings, battery or what it’s made of change.</p>
+    <p>Apps and every device get it, whether the device sends or not. The apps also get <code>{ "type": "sync", "what": "devices" }</code> when a device’s settings, battery or what it’s made of change.</p>
 
     <h3 id="settings"><code>settings</code></h3>
     <pre><code>{ &quot;type&quot;: &quot;settings&quot;, &quot;rev&quot;: &quot;r3f9a0c1d2e&quot;, &quot;name&quot;: &quot;Ring in the hall&quot;, &quot;values&quot;: { … }, … }</code></pre>

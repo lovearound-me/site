@@ -210,11 +210,11 @@
     </table></div>
     <p>A contact is tied to the Love ID it was added by. If that Love ID stops working (the account was deleted or merged into another), signals to the entry are still accepted and go nowhere. <code>invite_url</code> is always the link you added them by, not the person’s current one, and it comes back the same whether anyone is behind it or not.</p>
 
-    <div class="ep" id="get-contacts"><span class="m get">GET</span><code>/v1/contacts</code><span class="who dev">device, send permission</span></div>
+    <div class="ep" id="get-contacts"><span class="m get">GET</span><code>/v1/contacts</code><span class="who dev">device</span></div>
     <p>The whole list, by <code>position</code>, then by when they were added.</p>
     <pre><code>{ "contacts": [ { "id": "DXEjjB91rJYQvgaGGdsx", "label": "Mom", … }, … ] }</code></pre>
     <p>When the list changes, a <a href="/docs/ws#sync"><code>sync</code></a> arrives over WebSocket: load it again then.</p>
-    <p>A device without the <code>send</code> permission gets <code>403</code> here: it has nobody to send to, so it doesn’t see your people. A device that may send sees only the people its <a href="/docs/devices#get-contacts"><code>book</code></a> allows: everyone, close people, or the ones you picked.</p>
+    <p>Any device may read the list, whether it sends or not. It sees only the people its <a href="/docs/devices#get-contacts"><code>book</code></a> allows: everyone, close people, or the ones you picked.</p>
 
     <div class="ep" id="post-contacts"><span class="m post">POST</span><code>/v1/contacts</code><span class="who">app</span></div>
     <p>Add a person by their Love ID:</p>
@@ -270,7 +270,7 @@
       <tbody>
         <tr><td><code>kind</code></td><td>string</td><td><code>toy</code> or <code>custom</code>; a device paired by code can also be <code>watch</code> or <code>lamp</code>. Skip values you don’t know</td></tr>
         <tr><td><code>name</code></td><td>string</td><td>1–64 characters</td></tr>
-        <tr><td><code>capabilities</code></td><td>string[]</td><td><code>receive</code> — receive signals, <code>send</code> — send them and read the contact list. Can be empty: the device is switched off but stays in the account</td></tr>
+        <tr><td><code>capabilities</code></td><td>string[]</td><td><code>receive</code> — receive signals, <code>send</code> — send them. Any device can read the contact list. Can be empty: the device is switched off but stays in the account</td></tr>
         <tr><td><code>requested_capabilities</code></td><td>string[]</td><td>Only for a device paired by code: what it asked for, the most it can be allowed. Missing for a device made in an app, which can have any</td></tr>
         <tr><td><code>accept_anyone</code></td><td>boolean</td><td>Whether it gets “someone out there” signals. Missing: as its stream asks with <code>?anyone=</code>, and the first stream that asks sets it</td></tr>
         <tr><td><code>quiet_hours</code></td><td>object</td><td>A daily window when the device gets no signals: <code>from</code> and <code>to</code> as <code>HH:MM</code>, <code>tz</code> a time zone like <code>Europe/Lisbon</code>. Missing: none</td></tr>
@@ -324,7 +324,7 @@
       <li>All this time the device asks <a href="#post-pairing-token"><code>POST /v1/pairing/token</code></a> with its secret. Once the code is confirmed, it gets its token, once.</li>
     </ol>
     <p>The digits alone never give the token: it goes only to whoever holds the secret, so someone who sees the screen can’t take it. The server takes codes and secrets only in request bodies, so they never land in a request log; the link keeps the code after <code>#</code>, which a browser doesn’t send anywhere.</p>
-    <p>A paired device works like any other: it receives signals with <code>receive</code> and sends them with <code>send</code>. Like any device, it reads the contact list only if it may send: one that only receives gets <code>403</code> from <a href="#get-contacts"><code>GET /v1/contacts</code></a>, and its card says it won’t see your people. It’s listed in <a href="#get-devices"><code>GET /v1/devices</code></a> and disconnected like any device.</p>
+    <p>A paired device works like any other: it receives signals with <code>receive</code> and sends them with <code>send</code>. Like any device, it can read the contact list with <a href="#get-contacts"><code>GET /v1/contacts</code></a>: everyone, until you narrow it on the device’s card. It’s listed in <a href="#get-devices"><code>GET /v1/devices</code></a> and disconnected like any device.</p>
 
     <div class="ep" id="post-pairing"><span class="m post">POST</span><code>/v1/pairing</code><span class="who dev">no token</span></div>
     <p>The device asks for a code:</p>

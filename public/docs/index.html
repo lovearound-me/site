@@ -129,7 +129,7 @@
       <thead><tr><th>Who</th><th>Token</th><th>What it can do</th></tr></thead>
       <tbody>
         <tr><td><b>App</b></td><td>A Firebase ID token from signing in to lovearound</td><td>Everything: account, contact list, devices, signals</td></tr>
-        <tr><td><b>Device</b></td><td><code>dev_</code> followed by 32 letters and digits. Made in any lovearound app: <b>Settings → Devices → Connect a device</b>, by <a href="/docs/rest#pairing">pairing by code</a>, or by <a href="/docs/devices#setup">setup over Bluetooth</a></td><td>Send signals and read the contact list (if allowed to <code>send</code>), receive signals (if allowed to <code>receive</code>). Anything else is <code>403</code></td></tr>
+        <tr><td><b>Device</b></td><td><code>dev_</code> followed by 32 letters and digits. Made in any lovearound app: <b>Settings → Devices → Connect a device</b>, by <a href="/docs/rest#pairing">pairing by code</a>, or by <a href="/docs/devices#setup">setup over Bluetooth</a></td><td>Read the contact list, send signals (if allowed to <code>send</code>), receive signals (if allowed to <code>receive</code>). Anything else is <code>403</code></td></tr>
       </tbody>
     </table></div>
     <p>Your own device or script only needs a device token. It is shown once. If it leaks, get a <a href="/docs/rest#post-device-token">new one</a>, or disconnect the device in the same place: the old token and every connection opened with it stop working at once.</p>
