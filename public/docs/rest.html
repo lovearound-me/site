@@ -214,7 +214,7 @@
     <p>The whole list, by <code>position</code>, then by when they were added.</p>
     <pre><code>{ "contacts": [ { "id": "DXEjjB91rJYQvgaGGdsx", "label": "Mom", … }, … ] }</code></pre>
     <p>When the list changes, a <a href="/docs/ws#sync"><code>sync</code></a> arrives over WebSocket: load it again then.</p>
-    <p>Any device may read the list, whether it sends or not. It sees only the people its <a href="/docs/devices#get-contacts"><code>book</code></a> allows: everyone, close people, or the ones you picked.</p>
+    <p>Any device may read the list, whether it sends or not. It gets all your contacts, and <code>close</code> marks the favorites: <a href="/docs/devices#get-contacts">whom to show</a> is up to the device.</p>
 
     <div class="ep" id="post-contacts"><span class="m post">POST</span><code>/v1/contacts</code><span class="who">app</span></div>
     <p>Add a person by their Love ID:</p>
@@ -277,7 +277,7 @@
         <tr><td><code>last_seen_at</code></td><td>string</td><td>When the device last opened a stream. Missing if it never has</td></tr>
       </tbody>
     </table></div>
-    <p>With protocol v1 the device object also gets <code>online</code>, <code>tz</code>, <code>setup</code>, <code>link</code>, <code>about</code>, <code>rev</code>, <code>values</code>, <code>applied</code>, <code>battery</code> and <code>book</code>: what the device is made of and how it is set. They are described in <a href="/docs/devices">Device protocol</a>.</p>
+    <p>With protocol v1 the device object also gets <code>online</code>, <code>tz</code>, <code>setup</code>, <code>link</code>, <code>about</code>, <code>rev</code>, <code>values</code>, <code>applied</code> and <code>battery</code>: what the device is made of and how it is set. They are described in <a href="/docs/devices">Device protocol</a>.</p>
 
     <div class="ep" id="get-devices"><span class="m get">GET</span><code>/v1/devices</code><span class="who">app</span></div>
     <p>The devices, by creation time: <code>{ "devices": [ … ] }</code>.</p>
@@ -300,8 +300,8 @@
       <li><code>capabilities</code> can be empty. A device paired by code can only switch off what it asked for and back on: anything beyond <code>requested_capabilities</code> is a <code>400</code>.</li>
       <li><code>accept_anyone</code>, once set, wins over the stream’s <code>?anyone=</code>.</li>
       <li><code>tz</code>: the device’s time zone, an IANA name like <code>Europe/Lisbon</code> (else <code>400</code> <code>bad_tz</code>); <code>null</code> for none, and then its quiet hours’ zone counts, else UTC. It reaches the device in its settings.</li>
-      <li><code>book</code>: whom the device sees in <a href="#get-contacts"><code>GET /v1/contacts</code></a>, <code>"all"</code>, <code>"close"</code> or a list of contact ids (else <code>400</code> <code>bad_book</code>). The device itself can’t change it. Its light, sound and button are set with <a href="/docs/devices#owner"><code>PATCH /v1/devices/{id}/settings</code></a>.</li>
       <li><code>quiet_hours</code>: the two times must differ, and the window may cross midnight; <code>null</code> turns it off. In the window the device gets no signal at all, and nothing is kept for later: a signal reaches a device now or never. Your other apps and devices get it as usual. A “someone out there” signal skips a device in its quiet hours and goes to someone who will see it.</li>
+      <li>A device’s light, sound and button are set with <a href="/docs/devices#owner"><code>PATCH /v1/devices/{id}/settings</code></a>.</li>
     </ul>
     <p>There is no setting by sender: a signal never says who sent it. The response is the device. If <code>capabilities</code>, <code>accept_anyone</code> or <code>quiet_hours</code> changed, the server closes the device’s streams, and it reconnects with the new settings. Errors: <code>400</code> a bad field or nothing to change, <code>404</code> no such device.</p>
 
@@ -324,7 +324,7 @@
       <li>All this time the device asks <a href="#post-pairing-token"><code>POST /v1/pairing/token</code></a> with its secret. Once the code is confirmed, it gets its token, once.</li>
     </ol>
     <p>The digits alone never give the token: it goes only to whoever holds the secret, so someone who sees the screen can’t take it. The server takes codes and secrets only in request bodies, so they never land in a request log; the link keeps the code after <code>#</code>, which a browser doesn’t send anywhere.</p>
-    <p>A paired device works like any other: it receives signals with <code>receive</code> and sends them with <code>send</code>. Like any device, it can read the contact list with <a href="#get-contacts"><code>GET /v1/contacts</code></a>: everyone, until you narrow it on the device’s card. It’s listed in <a href="#get-devices"><code>GET /v1/devices</code></a> and disconnected like any device.</p>
+    <p>A paired device works like any other: it receives signals with <code>receive</code> and sends them with <code>send</code>. Like any device, it can read the contact list with <a href="#get-contacts"><code>GET /v1/contacts</code></a>. It’s listed in <a href="#get-devices"><code>GET /v1/devices</code></a> and disconnected like any device.</p>
 
     <div class="ep" id="post-pairing"><span class="m post">POST</span><code>/v1/pairing</code><span class="who dev">no token</span></div>
     <p>The device asks for a code:</p>
