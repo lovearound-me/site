@@ -158,7 +158,7 @@
     <ul>
       <li>The whole <code>about</code> is at most 4 KB as sent.</li>
       <li>Unknown kinds, settings and fields are dropped, so a newer firmware works with an older server. The server keeps the raw <code>about</code> and reads it through the catalog each time, so they appear once it learns them. The device object’s <code>about</code> is that reading: every <code>id</code> filled in, known settings only, <code>on</code> listed where the kind has it.</li>
-      <li>Send it at every boot. An <code>about</code> that drops a part, a setting or an effect drops the owner’s value for it too, and <code>rev</code> changes.</li>
+      <li>Send it at every boot. When an <code>about</code> drops a part, a setting or an effect, the owner’s value for it no longer applies, and <code>rev</code> changes.</li>
       <li>On Bluetooth it travels with <code>"type": "about"</code>, like every message there.</li>
     </ul>
 
@@ -211,7 +211,7 @@
 
     <h3 id="effects">Light effects</h3>
     <ul>
-      <li>Every light has <code>glow</code>: a plain light in the picked color that fades in and out. If your <code>effects</code> don’t list it, the server adds it at the end, and it is what a light shows for an effect it doesn’t know.</li>
+      <li>Every light has <code>glow</code>: a plain light in the picked color that fades in and out. If your <code>effects</code> list others but not <code>glow</code>, the server adds it at the end (of 16 without it, the last makes room), and it is what a light shows for an effect it doesn’t know.</li>
       <li>The owner picks an effect, its color and the brightness. How fast the effect goes and how long a heart lasts is yours to choose; about 3 seconds reads well.</li>
       <li>Brightness works the same for every effect: it is how bright the effect is at its brightest.</li>
       <li>For an effect of your own, put a word of your choice in <code>effects</code> and give it a name in <code>effect_info</code>. If it has colors of its own, add <code>"color": false</code>, and ignore <code>color</code> while it plays:</li>
@@ -473,7 +473,7 @@
       <li><b>Skip what you don’t know:</b> message types, fields, parts and settings in <code>values</code>. The server and the apps do the same with yours: unknown parts and settings are dropped, unknown kinds aren’t shown.</li>
       <li>Names outside the catalog in <code>effects</code> and <code>melodies</code> pass, and the apps show them as they are, or by the <code>name</code> in <code>effect_info</code>.</li>
       <li>An effect your light doesn’t know: show <code>glow</code>.</li>
-      <li><code>speed</code> and <code>duration</code> of a <code>light</code> are no longer settings. If your firmware still lists them, nothing breaks: they are dropped and never sent, so keep your own timing.</li>
+      <li><code>speed</code> and <code>duration</code> of a <code>light</code> are no longer settings. If your firmware still lists them, nothing breaks: they are dropped and never sent, so keep your own timing. Our sketches before 1.2.0 hold the last <code>duration</code> they got until they restart.</li>
       <li><code>rev</code> is opaque; never compare it or parse it.</li>
       <li><code>about</code> never widens what a device may do; only setting up again does.</li>
       <li>Later, not in v1: custom settings with their own labels, a device narrowing a range (say, brightness at most 60), a device changing its own values (a knob), a code at setup, updates over the air, two accounts sharing one toy.</li>
